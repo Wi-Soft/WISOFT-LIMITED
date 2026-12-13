@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 from django.shortcuts import redirect, render, get_object_or_404
 from .forms import RegistrationForm
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import Q, Min
 from decimal import Decimal
 
 
@@ -315,6 +315,7 @@ def buy(request):
 
     companies = Company.objects.filter(is_active=True).order_by('name')
     categories = Category.objects.all().order_by('name')
+    lowest_price = Product.objects.filter(stock__gt=0).aggregate(lowest=Min('price'))['lowest']
     return render(request, 'Buy.html', {
         'products': products,
         'search': search,
@@ -322,6 +323,7 @@ def buy(request):
         'categories': categories,
         'selected_company': company_slug,
         'selected_category': category_id,
+        'lowest_price': lowest_price,
     })
 
 @login_required(login_url='signin')

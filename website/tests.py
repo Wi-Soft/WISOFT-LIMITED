@@ -38,7 +38,7 @@ class BuyPageTests(TestCase):
         self.assertEqual(company.location, 'Nairobi, Kenya')
         self.assertEqual(company.products_dealt, 'Tiles, cement, plumbing supplies')
 
-    def test_admin_product_data_is_displayed_on_buy_page(self):
+    def test_approved_company_details_are_displayed_on_buy_page(self):
         company = Company.objects.create(
             name='Apex Supplies',
             slug='apex-supplies',
@@ -48,6 +48,12 @@ class BuyPageTests(TestCase):
             products_dealt='Tiles and cement',
             is_active=True,
         )
+        Company.objects.create(
+            name='Pending Supplies',
+            slug='pending-supplies',
+            description='Not approved yet.',
+            is_active=False,
+        )
 
         response = self.client.get(reverse('buy'))
 
@@ -55,6 +61,7 @@ class BuyPageTests(TestCase):
         self.assertContains(response, company.description)
         self.assertContains(response, company.location)
         self.assertContains(response, company.products_dealt)
+        self.assertNotContains(response, 'Pending Supplies')
 
 
 class SelectedTileOrderTests(TestCase):
@@ -87,5 +94,5 @@ class SelectedTileOrderTests(TestCase):
         self.assertContains(response, str(product.id))
         self.assertContains(response, product.name)
         self.assertContains(response, '3200.00')
-        self.assertContains(response, 'Company Register')
-        self.assertContains(response, 'Apex Supplies')
+        self.assertNotContains(response, 'Company Register')
+        self.assertNotContains(response, 'Apex Supplies')

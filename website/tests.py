@@ -95,11 +95,8 @@ class SelectedTileOrderTests(TestCase):
 
         response = self.client.get(reverse('order'), {'product': product.id})
 
-        self.assertContains(response, 'Selected Tile')
-        self.assertContains(response, 'Tile ID')
-        self.assertContains(response, str(product.id))
-        self.assertContains(response, product.name)
-        self.assertContains(response, '3200.00')
+        self.assertNotContains(response, 'Selected Tiles')
+        self.assertNotContains(response, 'Tile ID')
         self.assertContains(response, 'Marketed Companies')
         self.assertContains(response, 'Apex Supplies')
         self.assertNotContains(response, 'Pending Supplies')

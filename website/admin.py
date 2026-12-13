@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Product, StockMovement, PortfolioRating, CustomerOrder, OrderItem, Tile, TileShopOrder, TileShopOrderItem
+from .models import Category, Company, Product, StockMovement, PortfolioRating, CustomerOrder, OrderItem, Tile, TileShopOrder, TileShopOrderItem
 
 
 @admin.register(Category)
@@ -9,14 +9,22 @@ class CategoryAdmin(admin.ModelAdmin):
     search_fields = ('name',)
 
 
+@admin.register(Company)
+class CompanyAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'phone', 'is_active', 'created_at')
+    list_filter = ('is_active',)
+    search_fields = ('name', 'email', 'phone', 'description')
+    prepopulated_fields = {'slug': ('name',)}
+
+
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('name', 'sku', 'category', 'price', 'stock', 'is_low_stock', 'image_preview')
-    list_filter = ('category',)
+    list_display = ('name', 'sku', 'company', 'category', 'price', 'stock', 'is_low_stock', 'image_preview')
+    list_filter = ('company', 'category')
     search_fields = ('name', 'sku', 'barcode', 'description')
     readonly_fields = ('image_preview',)
     fields = (
-        'name', 'sku', 'barcode', 'category', 'description',
+        'name', 'sku', 'barcode', 'company', 'category', 'description',
         'price', 'stock', 'low_stock_alert', 'image', 'image_preview',
     )
 

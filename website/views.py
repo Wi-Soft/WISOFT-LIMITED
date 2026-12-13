@@ -265,7 +265,7 @@ def orders(request):
 def buy(request):
     from django.contrib import messages
     from django.shortcuts import get_object_or_404
-    from .models import Product, StockMovement
+    from .models import Category, Company, Product, StockMovement
 
     if request.method == 'POST':
         product = get_object_or_404(Product, id=request.POST.get('product'))
@@ -297,13 +297,32 @@ def buy(request):
 
             return redirect('buy')
 
-    products = Product.objects.select_related('category').all().order_by('-created_at')
+    products = Product.objects.select_related('category', 'company').all().order_by('-created_at')
     search = request.GET.get('q', '').strip()
+    company_slug = request.GET.get('company', '').strip()
+    category_id = request.GET.get('category', '').strip()
 
     if search:
-        products = products.filter(name__icontains=search)
+        products = products.filter(
+            Q(name__icontains=search)
+            | Q(description__icontains=search)
+            | Q(company__name__icontains=search)
+        )
+    if company_slug:
+        products = products.filter(company__slug=company_slug)
+    if category_id:
+        products = products.filter(category_id=category_id)
 
-    return render(request, 'Buy.html', {'products': products, 'search': search})
+    companies = Company.objects.filter(is_active=True).order_by('name')
+    categories = Category.objects.all().order_by('name')
+    return render(request, 'Buy.html', {
+        'products': products,
+        'search': search,
+        'companies': companies,
+        'categories': categories,
+        'selected_company': company_slug,
+        'selected_category': category_id,
+    })
 
 @login_required(login_url='signin')
 def cart(request):

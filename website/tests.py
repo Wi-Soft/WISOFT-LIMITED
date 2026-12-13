@@ -61,6 +61,15 @@ class SelectedTileOrderTests(TestCase):
     def test_selected_tile_details_display_on_order_page(self):
         user = User.objects.create_user(username='tilecustomer', password='StrongPassword123!')
         category = Category.objects.create(name='Ceramic')
+        Company.objects.create(
+            name='Apex Supplies',
+            slug='apex-supplies',
+            description='Construction supplier.',
+            about='Serving builders.',
+            location='Nairobi',
+            products_dealt='Tiles and cement',
+            is_active=True,
+        )
         product = Product.objects.create(
             name='Selected Marble Tile',
             sku='SELECTED-001',
@@ -78,3 +87,5 @@ class SelectedTileOrderTests(TestCase):
         self.assertContains(response, str(product.id))
         self.assertContains(response, product.name)
         self.assertContains(response, '3200.00')
+        self.assertContains(response, 'Company Register')
+        self.assertContains(response, 'Apex Supplies')

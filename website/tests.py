@@ -39,21 +39,22 @@ class BuyPageTests(TestCase):
         self.assertEqual(company.products_dealt, 'Tiles, cement, plumbing supplies')
 
     def test_admin_product_data_is_displayed_on_buy_page(self):
-        category = Category.objects.create(name='Ceramic')
-        product = Product.objects.create(
-            name='Marble Tile',
-            sku='MARBLE-001',
-            category=category,
-            description='Polished marble tile for living rooms.',
-            price='2500.00',
-            stock=12,
+        company = Company.objects.create(
+            name='Apex Supplies',
+            slug='apex-supplies',
+            description='Construction and hardware supplier.',
+            about='A trusted local supplier for builders.',
+            location='Nairobi, Kenya',
+            products_dealt='Tiles and cement',
+            is_active=True,
         )
 
         response = self.client.get(reverse('buy'))
 
-        self.assertContains(response, product.name)
-        self.assertContains(response, product.description)
-        self.assertContains(response, 'KSh 2500.00')
+        self.assertContains(response, company.name)
+        self.assertContains(response, company.description)
+        self.assertContains(response, company.location)
+        self.assertContains(response, company.products_dealt)
 
 
 class SelectedTileOrderTests(TestCase):

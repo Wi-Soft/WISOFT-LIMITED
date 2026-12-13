@@ -77,6 +77,12 @@ class SelectedTileOrderTests(TestCase):
             products_dealt='Tiles and cement',
             is_active=True,
         )
+        Company.objects.create(
+            name='Pending Supplies',
+            slug='pending-supplies',
+            description='Not approved yet.',
+            is_active=False,
+        )
         product = Product.objects.create(
             name='Selected Marble Tile',
             sku='SELECTED-001',
@@ -94,5 +100,6 @@ class SelectedTileOrderTests(TestCase):
         self.assertContains(response, str(product.id))
         self.assertContains(response, product.name)
         self.assertContains(response, '3200.00')
-        self.assertNotContains(response, 'Company Register')
-        self.assertNotContains(response, 'Apex Supplies')
+        self.assertContains(response, 'Marketed Companies')
+        self.assertContains(response, 'Apex Supplies')
+        self.assertNotContains(response, 'Pending Supplies')

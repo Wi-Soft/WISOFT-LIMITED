@@ -197,7 +197,7 @@ def dashboard(request):
 def order(request):
     from django.urls import reverse
     from django.contrib import messages
-    from .models import Product, StockMovement
+    from .models import Company, Product, StockMovement
 
     selected_product = None
 
@@ -253,15 +253,17 @@ def order(request):
         'ordered_quantity': ordered_quantity,
         'selected_total': selected_product.price * ordered_quantity if selected_product else 0,
         'orders': orders,
+        'companies': Company.objects.filter(is_active=True).order_by('name'),
     })
 
 
 @login_required(login_url='signin')
 def orders(request):
-    from .models import StockMovement
+    from .models import Company, StockMovement
 
     orders = StockMovement.objects.select_related('product').all().order_by('-created_at')
-    return render(request, 'Order.html', {'orders': orders})
+    companies = Company.objects.filter(is_active=True).order_by('name')
+    return render(request, 'Order.html', {'orders': orders, 'companies': companies})
 
 def buy(request):
     from django.contrib import messages

@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Category, Product
+from .models import Category, Company, Product
 
 
 class RegistrationTests(TestCase):
@@ -23,6 +23,21 @@ class RegistrationTests(TestCase):
 
 
 class BuyPageTests(TestCase):
+    def test_company_can_be_submitted_for_marketplace_approval(self):
+        response = self.client.post(reverse('buy'), {
+            'name': 'Apex Supplies',
+            'description': 'Construction and hardware supplier.',
+            'about': 'A local supplier serving builders and contractors.',
+            'location': 'Nairobi, Kenya',
+            'products_dealt': 'Tiles, cement, plumbing supplies',
+        })
+
+        self.assertRedirects(response, reverse('buy'))
+        company = Company.objects.get(name='Apex Supplies')
+        self.assertFalse(company.is_active)
+        self.assertEqual(company.location, 'Nairobi, Kenya')
+        self.assertEqual(company.products_dealt, 'Tiles, cement, plumbing supplies')
+
     def test_admin_product_data_is_displayed_on_buy_page(self):
         category = Category.objects.create(name='Ceramic')
         product = Product.objects.create(

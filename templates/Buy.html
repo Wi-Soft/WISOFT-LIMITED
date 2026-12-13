@@ -3,38 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marketplace | WISOFT LIMITED</title>
+    <title>Market Your Company | WISOFT LIMITED</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        body { background: #f8fafc; color: #111827; }
-        .page-header { background: #111827; color: white; padding: 2rem 0; }
-        .product-card { height: 100%; border: 0; border-radius: 14px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
-        .product-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 14px 14px 0 0; }
-        .company-logo { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
-        .company-badge { display: inline-flex; align-items: center; gap: .5rem; }
-        .product-card img { height: 210px; }
-        .as-from-box { display: inline-flex; flex-direction: column; align-items: flex-start; margin-top: 1rem; padding: .75rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.08); }
-        .as-from-box span { font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
-        .as-from-box strong { font-size: 1.35rem; }
-        .card-as-from { display: inline-block; margin-bottom: .35rem; color: #1d4ed8; font-size: .72rem; font-weight: 800; letter-spacing: .08em; }
+        body { background: #f3f4f6; color: #111827; }
+        .page-header { background: #111827; color: white; padding: 2.5rem 0; }
+        .company-card { height: 100%; border: 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); overflow: hidden; }
+        .company-logo { width: 72px; height: 72px; object-fit: cover; border-radius: 12px; background: #e5e7eb; }
+        .company-card .logo-placeholder { display: grid; place-items: center; color: #6b7280; font-size: 1.5rem; font-weight: 700; }
+        .info-label { color: #6b7280; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+        .submission-card { border: 0; border-radius: 16px; box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
     </style>
 </head>
 <body>
     <header class="page-header">
-        <div class="container d-flex justify-content-between align-items-center">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <h1 class="h3 mb-1">Company Marketplace</h1>
-                <p class="mb-0 text-light opacity-75">Shop products from WISOFT and trusted partner companies.</p>
-                {% if lowest_price %}
-                <div class="as-from-box">
-                    <span>AS FROM</span>
-                    <strong>KSh {{ lowest_price|floatformat:2 }}</strong>
-                </div>
-                {% endif %}
+                <h1 class="h3 mb-1">Company Directory</h1>
+                <p class="mb-0 text-light opacity-75">Discover companies and the products they deal in.</p>
             </div>
             <div class="d-flex gap-2">
-                <a href="{% url 'cart' %}" class="btn btn-light">Cart</a>
-                <a href="{% url 'dashboard' %}" class="btn btn-outline-light">Dashboard</a>
+                <a href="{% url 'home' %}" class="btn btn-outline-light">Home</a>
+                <a href="#submit-company" class="btn btn-light">Market Your Company</a>
             </div>
         </div>
     </header>
@@ -47,102 +37,79 @@
         {% endfor %}
 
         <form method="get" class="row g-2 mb-4">
-            <div class="col-md-5">
-                <input class="form-control" type="search" name="q" value="{{ search }}" placeholder="Search products or companies">
-            </div>
-            <div class="col-md-3">
-                <select class="form-select" name="company" aria-label="Filter by company">
-                    <option value="">All companies</option>
-                    {% for company in companies %}
-                    <option value="{{ company.slug }}" {% if selected_company == company.slug %}selected{% endif %}>{{ company.name }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="col-md-2">
-                <select class="form-select" name="category" aria-label="Filter by category">
-                    <option value="">All categories</option>
-                    {% for category in categories %}
-                    <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:'s' %}selected{% endif %}>{{ category.name }}</option>
-                    {% endfor %}
-                </select>
+            <div class="col-md-10">
+                <input class="form-control" type="search" name="q" value="{{ search }}" placeholder="Search company, location, or products">
             </div>
             <div class="col-md-2 d-grid">
                 <button class="btn btn-primary" type="submit">Search</button>
             </div>
         </form>
 
-        {% if companies %}
-        <section class="mb-4" aria-label="Marketplace companies">
-            <div class="d-flex gap-2 flex-wrap">
-                {% for company in companies %}
-                <a href="?company={{ company.slug }}" class="btn btn-outline-secondary bg-white company-badge">
-                    {% if company.logo %}
-                    <img class="company-logo" src="{{ company.logo.url }}" alt="">
-                    {% endif %}
-                    {{ company.name }}
-                </a>
-                {% endfor %}
-            </div>
-        </section>
-        {% endif %}
-
-        <div class="row g-4">
-            {% for product in products %}
-            <div class="col-12 col-sm-6 col-lg-4">
-                <article class="card product-card">
-                    {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                    {% else %}
-                    <div class="d-flex align-items-center justify-content-center bg-light text-muted" style="height:150px;border-radius:14px 14px 0 0">
-                        No image added
-                    </div>
-                    {% endif %}
+        <div class="row g-4 mb-5">
+            {% for company in companies %}
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="card company-card">
                     <div class="card-body">
-                        <h2 class="h5">{{ product.name }}</h2>
-                        <span class="card-as-from">AS FROM KSh {{ product.price|floatformat:2 }}</span>
-                        {% if product.company %}
-                        <div class="company-badge text-secondary mb-2">
-                            {% if product.company.logo %}
-                            <img class="company-logo" src="{{ product.company.logo.url }}" alt="">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            {% if company.logo %}
+                            <img class="company-logo" src="{{ company.logo.url }}" alt="{{ company.name }} logo">
+                            {% else %}
+                            <div class="company-logo logo-placeholder">{{ company.name|slice:":1"|upper }}</div>
                             {% endif %}
-                            <span>Sold by <strong>{{ product.company.name }}</strong></span>
+                            <h2 class="h5 mb-0">{{ company.name }}</h2>
                         </div>
-                        {% else %}
-                        <p class="small text-secondary mb-2">Sold by <strong>WISOFT LIMITED</strong></p>
-                        {% endif %}
-                        <p class="text-muted mb-1">{{ product.category.name|default:'Uncategorised' }}</p>
-                        {% if product.description %}
-                        <p class="small mb-2">{{ product.description }}</p>
-                        {% endif %}
-                        <p class="fw-bold text-primary mb-1">KSh {{ product.price }}</p>
-                        <form method="post" action="{% url 'add_to_cart' product.id %}">
-                            {% csrf_token %}
-                            <input type="hidden" name="product" value="{{ product.id }}">
-                            <label class="form-label fw-bold" for="quantity-{{ product.id }}">Quantity</label>
-                            <input id="quantity-{{ product.id }}" class="form-control mb-2 quantity-input" type="number" name="quantity" min="1" max="{{ product.stock }}" value="1" data-price="{{ product.price }}" data-total="total-{{ product.id }}" required>
-                            <p class="fw-bold">Total: <span id="total-{{ product.id }}" class="text-primary">KSh {{ product.price }}</span></p>
-                            <button type="submit" class="btn btn-primary w-100" {% if product.stock < 1 %}disabled{% endif %}>Add to Cart</button>
-                        </form>
+
+                        <p class="mb-3">{{ company.description|default:"No description provided." }}</p>
+
+                        <p class="mb-2"><span class="info-label d-block">About</span>{{ company.about|default:"Not provided." }}</p>
+                        <p class="mb-2"><span class="info-label d-block">Location</span>{{ company.location|default:"Not provided." }}</p>
+                        <p class="mb-0"><span class="info-label d-block">Products dealt with</span>{{ company.products_dealt|default:"Not provided." }}</p>
                     </div>
                 </article>
             </div>
             {% empty %}
             <div class="col-12">
-                <div class="alert alert-info">No tile products are available.</div>
+                <div class="alert alert-info">No approved companies are available.</div>
             </div>
             {% endfor %}
         </div>
+
+        <section id="submit-company" class="card submission-card mb-4">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-1">Market Your Company</h2>
+                <p class="text-muted mb-4">Submit your company details for WISOFT approval.</p>
+                <form method="post" enctype="multipart/form-data" class="row g-3">
+                    {% csrf_token %}
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" for="name">Name of company *</label>
+                        <input id="name" name="name" class="form-control" maxlength="200" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" for="logo">Company logo</label>
+                        <input id="logo" name="logo" type="file" class="form-control" accept="image/*">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold" for="description">Description *</label>
+                        <textarea id="description" name="description" class="form-control" rows="3" required></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold" for="about">About *</label>
+                        <textarea id="about" name="about" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" for="location">Location *</label>
+                        <input id="location" name="location" class="form-control" maxlength="255" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold" for="products_dealt">Product deals with *</label>
+                        <textarea id="products_dealt" name="products_dealt" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="col-12 d-grid d-md-flex justify-content-md-end">
+                        <button type="submit" class="btn btn-primary px-4">Submit Company</button>
+                    </div>
+                </form>
+            </div>
+        </section>
     </main>
-    <script>
-        document.querySelectorAll('.quantity-input').forEach(function (input) {
-            input.addEventListener('input', function () {
-                const quantity = Math.max(1, Number(input.value) || 1);
-                const price = Number(input.dataset.price);
-                const total = price * quantity;
-                document.getElementById(input.dataset.total).textContent =
-                    'KSh ' + total.toLocaleString('en-KE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            });
-        });
-    </script>
 </body>
 </html>

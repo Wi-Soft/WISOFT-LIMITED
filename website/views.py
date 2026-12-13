@@ -2,6 +2,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
+from django.utils.text import slugify
 from django.shortcuts import redirect, render, get_object_or_404
 from .forms import RegistrationForm
 from django.db import transaction
@@ -264,66 +265,50 @@ def orders(request):
 
 def buy(request):
     from django.contrib import messages
-    from django.shortcuts import get_object_or_404
-    from .models import Category, Company, Product, StockMovement
+    from .models import Company
 
     if request.method == 'POST':
-        product = get_object_or_404(Product, id=request.POST.get('product'))
+        name = request.POST.get('name', '').strip()
+        description = request.POST.get('description', '').strip()
+        about = request.POST.get('about', '').strip()
+        location = request.POST.get('location', '').strip()
+        products_dealt = request.POST.get('products_dealt', '').strip()
 
-        try:
-            quantity = int(request.POST.get('quantity', 1))
-        except (TypeError, ValueError):
-            quantity = 0
-
-        if quantity < 1:
-            messages.error(request, 'Please enter a valid quantity.')
-        elif quantity > product.stock:
-            messages.error(request, f'Only {product.stock} units of this tile are available.')
+        if not all([name, description, about, location, products_dealt]):
+            messages.error(request, 'Please complete all required company details.')
         else:
-            product.stock -= quantity
-            product.save(update_fields=['stock'])
-            StockMovement.objects.create(
-                product=product,
-                movement_type='OUT',
-                quantity=quantity,
-                note='Customer tile order from Buy page',
-            )
-            total = product.price * quantity
-            messages.success(
-                request,
-                f'You have ordered successfully. Total: KSh {total}. Wait as the company processes your order.',
-            )
-            request.session['selected_product_id'] = product.id
+            base_slug = slugify(name) or 'company'
+            slug = base_slug
+            suffix = 2
+            while Company.objects.filter(slug=slug).exists():
+                slug = f'{base_slug}-{suffix}'
+                suffix += 1
 
+            Company.objects.create(
+                name=name,
+                slug=slug,
+                description=description,
+                about=about,
+                location=location,
+                products_dealt=products_dealt,
+                logo=request.FILES.get('logo'),
+                is_active=False,
+            )
+            messages.success(request, 'Company submitted successfully. It will appear after approval.')
             return redirect('buy')
 
-    products = Product.objects.select_related('category', 'company').all().order_by('-created_at')
     search = request.GET.get('q', '').strip()
-    company_slug = request.GET.get('company', '').strip()
-    category_id = request.GET.get('category', '').strip()
-
+    companies = Company.objects.filter(is_active=True).order_by('name')
     if search:
-        products = products.filter(
+        companies = companies.filter(
             Q(name__icontains=search)
             | Q(description__icontains=search)
-            | Q(company__name__icontains=search)
+            | Q(location__icontains=search)
+            | Q(products_dealt__icontains=search)
         )
-    if company_slug:
-        products = products.filter(company__slug=company_slug)
-    if category_id:
-        products = products.filter(category_id=category_id)
-
-    companies = Company.objects.filter(is_active=True).order_by('name')
-    categories = Category.objects.all().order_by('name')
-    lowest_price = Product.objects.filter(stock__gt=0).aggregate(lowest=Min('price'))['lowest']
     return render(request, 'Buy.html', {
-        'products': products,
         'search': search,
         'companies': companies,
-        'categories': categories,
-        'selected_company': company_slug,
-        'selected_category': category_id,
-        'lowest_price': lowest_price,
     })
 
 @login_required(login_url='signin')

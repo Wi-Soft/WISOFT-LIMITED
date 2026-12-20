@@ -253,12 +253,23 @@ def order(request):
         movement_type='OUT'
     ).order_by('-created_at')
 
+    companies = Company.objects.filter(is_active=True).order_by('name')
+    search = request.GET.get('q', '').strip()
+    if search:
+        companies = companies.filter(
+            Q(name__icontains=search)
+            | Q(description__icontains=search)
+            | Q(location__icontains=search)
+            | Q(products_dealt__icontains=search)
+        )
+
     return render(request, 'Order.html', {
         'selected_product': selected_product,
         'ordered_quantity': ordered_quantity,
         'selected_total': selected_product.price * ordered_quantity if selected_product else 0,
         'orders': orders,
-        'companies': Company.objects.filter(is_active=True).order_by('name'),
+        'companies': companies,
+        'search': search,
     })
 
 

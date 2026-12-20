@@ -87,6 +87,19 @@
         .order-row div { display: grid; gap: 4px; }
         .order-row small { color: #64748b; }
         .orders-companies { max-width: 1180px; width: 100%; margin: 56px auto; padding: 56px clamp(20px, 4vw, 64px); }
+        .market-hero { margin: -56px calc(clamp(20px, 4vw, 64px) * -1) 42px; padding: 72px clamp(20px, 6vw, 72px); background: linear-gradient(135deg, #214ed0 0%, #123da8 55%, #09267a 100%); color: white; }
+        .market-hero h1 { max-width: 760px; margin: 0 0 12px; font-size: clamp(42px, 7vw, 76px); line-height: .95; }
+        .market-hero p { max-width: 650px; margin: 0; color: #dbeafe; line-height: 1.55; }
+        .directory-tools { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px; margin-bottom: 24px; }
+        .directory-search { display: grid; grid-template-columns: 1fr auto; }
+        .directory-search input { min-width: 0; padding: 13px 15px; border: 1px solid #cbd5e1; border-right: 0; border-radius: 8px 0 0 8px; font: inherit; }
+        .directory-search button { border: 0; border-radius: 0 8px 8px 0; padding: 0 20px; background: var(--blue); color: white; font-weight: 800; cursor: pointer; }
+        .company-count { color: #64748b; font-weight: 800; white-space: nowrap; }
+        .company-card { transition: transform .25s ease, box-shadow .25s ease, opacity .2s ease; animation: reveal .45s ease both; }
+        .company-card:hover { transform: translateY(-7px); box-shadow: 0 18px 38px rgba(18,61,168,.16); }
+        .company-card.is-hidden { display: none; }
+        .js-empty { display: none; grid-column: 1/-1; padding: 30px; border-radius: 12px; background: white; text-align: center; color: #64748b; }
+        @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
         .message { margin-bottom: 20px; padding: 13px 16px; border-radius: 8px; }
         .message.success { background: #dcfce7; color: #166534; }
         .message.error { background: #fee2e2; color: #991b1b; }
@@ -111,6 +124,10 @@
             .intro-accent { width: 18px; }
             .section-title-row h2 { font-size: 19px; }
             .section-heading { align-items: flex-start; flex-direction: column; }
+            .directory-tools { grid-template-columns: 1fr; }
+            .directory-search { grid-template-columns: 1fr; gap: 8px; }
+            .directory-search input { border: 1px solid #cbd5e1; border-radius: 8px; }
+            .directory-search button { border-radius: 8px; min-height: 44px; }
             .company-grid { grid-template-columns: 1fr; }
         }
     </style>
@@ -127,6 +144,10 @@
 
     <main>
         <section class="orders-companies">
+            <div class="market-hero">
+                <h1>Approved companies, connected.</h1>
+                <p>Browse the WISOFT marketplace of marketed companies and discover the products and services they offer.</p>
+            </div>
             {% for message in messages %}
             <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}" role="alert">{{ message }}</div>
             {% endfor %}
@@ -138,9 +159,17 @@
                 </div>
             </div>
 
+            <div class="directory-tools">
+                <form method="get" class="directory-search">
+                    <input id="company-search" name="q" type="search" value="{{ search }}" placeholder="Search name, location or products" aria-label="Search marketed companies">
+                    <button type="submit">Search</button>
+                </form>
+                <div class="company-count"><span id="visible-company-count">{{ companies|length }}</span> companies shown</div>
+            </div>
+
             <div class="company-grid">
                 {% for company in companies %}
-                <article class="company-card">
+                <article class="company-card" data-search="{{ company.name|lower }} {{ company.description|lower }} {{ company.about|lower }} {{ company.location|lower }} {{ company.products_dealt|lower }}">
                     <div class="company-card-accent"></div>
                     <div class="company-card-body">
                         <div class="company-card-header">
@@ -160,6 +189,7 @@
                 {% empty %}
                 <div class="empty">No approved companies have been marketed yet.</div>
                 {% endfor %}
+                <div class="js-empty" id="js-empty">No marketed companies match your search.</div>
             </div>
         </section>
     </main>
@@ -171,5 +201,27 @@
         </div>
         <p style="margin:12px 0 0;font-size:.875rem">&copy; {% now "Y" %} WISOFT LIMITED. All rights reserved.</p>
     </footer>
+    <script>
+        const searchInput = document.querySelector('#company-search');
+        const cards = [...document.querySelectorAll('.company-card')];
+        const count = document.querySelector('#visible-company-count');
+        const noResults = document.querySelector('#js-empty');
+
+        function filterCompanies() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visible = 0;
+
+            cards.forEach((card) => {
+                const matches = !query || card.dataset.search.includes(query);
+                card.classList.toggle('is-hidden', !matches);
+                if (matches) visible += 1;
+            });
+
+            count.textContent = visible;
+            noResults.style.display = visible ? 'none' : 'block';
+        }
+
+        searchInput.addEventListener('input', filterCompanies);
+    </script>
 </body>
 </html>

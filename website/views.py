@@ -2,6 +2,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
+from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
 from django.shortcuts import redirect, render, get_object_or_404
 from .forms import RegistrationForm
@@ -170,6 +171,7 @@ def signout(request):
 
 
 @login_required(login_url='signin')
+@never_cache
 def dashboard(request):
     from django.db.models import Sum
     from .models import Category, Product, StockMovement

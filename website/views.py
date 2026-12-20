@@ -13,7 +13,7 @@ from decimal import Decimal
 def home(request):
     from django.contrib import messages
     from django.db.models import Avg, Count
-    from .models import PortfolioRating
+    from .models import Company, PortfolioRating
 
     if request.method == 'POST' and request.user.is_authenticated:
         try:
@@ -106,11 +106,14 @@ def home(request):
             'color': '#8b5cf6',
         }
     ]
+    companies = Company.objects.filter(is_active=True).prefetch_related('products').order_by('name')[:6]
+
     return render(request, 'home.html', {
         'tiles': tiles,
         'rating_average': rating_average,
         'rating_count': rating_count,
         'user_rating': user_rating,
+        'market_companies': companies,
     })
 
 def fooder(request):

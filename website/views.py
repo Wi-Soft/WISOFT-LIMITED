@@ -270,6 +270,7 @@ def orders(request):
     companies = Company.objects.filter(is_active=True).order_by('name')
     return render(request, 'Order.html', {'orders': orders, 'companies': companies})
 
+@never_cache
 def buy(request):
     from django.contrib import messages
     from .models import Company

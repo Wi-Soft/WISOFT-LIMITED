@@ -69,6 +69,24 @@
         .info-label { display: block; margin-bottom: 3px; color: #475569; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
         .info { margin: 10px 0; color: #334155; }
         .empty { grid-column: 1/-1; padding: 30px; border-radius: 12px; background: white; text-align: center; color: #64748b; }
+        .order-panel { display: grid; grid-template-columns: minmax(260px, .9fr) 1fr; gap: 28px; padding: 26px; border: 1px solid #dbe2ea; border-radius: 16px; background: white; box-shadow: 0 8px 28px rgba(15,23,42,.07); }
+        .order-image { width: 100%; min-height: 320px; border-radius: 12px; object-fit: cover; background: #e8eefb; }
+        .order-image-placeholder { display: grid; place-items: center; color: var(--blue-dark); font-size: 72px; font-weight: 900; }
+        .order-form h2 { margin-top: 0; }
+        .order-description { color: #64748b; line-height: 1.5; }
+        .order-price { color: var(--blue-dark); font-size: 28px; font-weight: 900; }
+        .stock { color: #475569; }
+        .order-form label { display: block; margin: 18px 0 7px; font-weight: 800; }
+        .order-form input[type="number"] { width: 120px; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; }
+        .order-total { margin: 18px 0; font-size: 18px; }
+        .order-button { border: 0; border-radius: 8px; padding: 13px 22px; background: var(--blue); color: white; font-weight: 800; cursor: pointer; }
+        .recent-orders { margin-top: 56px; }
+        .order-list { overflow: hidden; border: 1px solid #dbe2ea; border-radius: 16px; background: white; }
+        .order-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 20px; border-bottom: 1px solid #e2e8f0; }
+        .order-row:last-child { border-bottom: 0; }
+        .order-row div { display: grid; gap: 4px; }
+        .order-row small { color: #64748b; }
+        .orders-companies { margin-top: 56px; }
         .message { margin-bottom: 20px; padding: 13px 16px; border-radius: 8px; }
         .message.success { background: #dcfce7; color: #166534; }
         .message.error { background: #fee2e2; color: #991b1b; }
@@ -77,6 +95,7 @@
         .footer-links a { color: #cbd5e1; text-decoration: none; }
 
         @media (max-width: 950px) { .company-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+        @media (max-width: 850px) { .order-panel { grid-template-columns: 1fr; } }
         @media (max-width: 760px) {
             .banner-wrap { padding-left: 16px; padding-right: 16px; }
             .banner-body { padding-left: 36px; padding-right: 36px; }
@@ -106,12 +125,85 @@
         </div>
     </header>
 
+        <main>
+            <section class="banner-wrap" aria-label="WISOFT order profile">
+                <article class="banner">
+                    <div class="banner-hero">
+                        <div class="banner-logo">W<span>ISOFT</span></div>
+                        <h1>ORDERS</h1>
+                        <div class="slogans">
+                            <span>CREATE</span>
+                            <span>CONNECT</span>
+                            <span>INSPIRE</span>
+                        </div>
+                    </div>
+                    <div class="banner-body">
+                        <div class="intro">
+                            <div class="intro-accent" aria-hidden="true"></div>
+                            <div><strong>WISOFT Ordering</strong><br>Choose a product, review availability and place your order from one streamlined page.</div>
+                        </div>
+                    </div>
+                </article>
+            </section>
 
-        <section class="orders-content">
-            {% for message in messages %}
-            <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}" role="alert">{{ message }}</div>
-            {% endfor %}
+            <section class="orders-content">
+                {% for message in messages %}
+                <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}" role="alert">{{ message }}</div>
+                {% endfor %}
 
+                {% if selected_product %}
+                <section aria-labelledby="place-order-heading">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="place-order-heading">Place an Order</h2>
+                            <p>Check the product details and update the quantity before ordering.</p>
+                        </div>
+                    </div>
+                    <div class="order-panel">
+                        {% if selected_product.image %}
+                        <img class="order-image" src="{{ selected_product.image.url }}" alt="{{ selected_product.name }}">
+                        {% else %}
+                        <div class="order-image order-image-placeholder">{{ selected_product.name|slice:":1"|upper }}</div>
+                        {% endif %}
+                        <form method="post" class="order-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="product" value="{{ selected_product.id }}">
+                            <h2>{{ selected_product.name }}</h2>
+                            <p class="order-description">{{ selected_product.description|default:"WISOFT product" }}</p>
+                            <p class="order-price">KES {{ selected_product.price }}</p>
+                            <p class="stock">Available stock: <strong>{{ selected_product.stock }}</strong></p>
+                            <label for="quantity">Quantity</label>
+                            <input id="quantity" name="quantity" type="number" min="1" max="{{ selected_product.stock }}" value="{{ ordered_quantity|default:1 }}" required>
+                            <p class="order-total">Estimated total: <strong>KES {{ selected_total }}</strong></p>
+                            <button class="order-button" type="submit">Place Order</button>
+                        </form>
+                    </div>
+                </section>
+                {% endif %}
+
+                {% if orders %}
+                <section class="recent-orders" aria-labelledby="recent-orders-heading">
+                    <div class="section-heading">
+                        <div>
+                            <h2 id="recent-orders-heading">Recent Orders</h2>
+                            <p>Latest outgoing order movements.</p>
+                        </div>
+                    </div>
+                    <div class="order-list">
+                        {% for order in orders|slice:":8" %}
+                        <article class="order-row">
+                            <div>
+                                <strong>{{ order.product.name }}</strong>
+                                <small>{{ order.created_at|date:"M j, Y g:i A" }}</small>
+                            </div>
+                            <span>{{ order.quantity }} unit{{ order.quantity|pluralize }}</span>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
+        <section class="orders-companies">
             <div class="section-heading">
                 <div>
                     <h2 id="company-register-heading">Marketed Companies</h2>
@@ -143,6 +235,7 @@
                 <div class="empty">No approved companies have been marketed yet.</div>
                 {% endfor %}
             </div>
+        </section>
         </section>
     </main>
 

@@ -3,109 +3,354 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-    <main>
-
-        <section id="submit-company" class="submission">
-            <h2>Market Your Company</h2>
-            <p>Submit your company details for WISOFT approval.</p>
-            <form method="post" enctype="multipart/form-data" class="form-grid">
-                {% csrf_token %}
-                    <div>
-                        <label for="name">Name of company *</label>
-                        <input id="name" name="name" maxlength="200" required>
-                    </div>
-                    <div>
-                        <label for="logo">Company logo</label>
-                        <input id="logo" name="logo" type="file" accept="image/*">
-                    </div>
-                    <div class="field full">
-                        <label for="description">Description *</label>
-                        <textarea id="description" name="description" rows="3" required></textarea>
-                    </div>
-                    <div class="field full">
-                        <label for="about">About *</label>
-                        <textarea id="about" name="about" rows="4" required></textarea>
-                    </div>
-                    <div>
-                        <label for="location">Location *</label>
-                        <input id="location" name="location" maxlength="255" required>
-                    </div>
-                    <div>
-                        <label for="products_dealt">Products dealt with *</label>
-                        <textarea id="products_dealt" name="products_dealt" rows="2" required></textarea>
-                    </div>
-                    <button type="submit" class="submit">Submit Company</button>
-                </form>
-            </section>
-        </section>
-    </main>
-
-    <footer>&copy; {% now "Y" %} WISOFT LIMITED. All rights reserved.</footer>
-</body>
+    <title>Company Market | WISOFT LIMITED</title>
     <style>
-        body {
-            background-color: #f8f9fa;
+        :root {
+            --navy: #111827;
+            --blue: #123da8;
+            --blue-dark: #09267a;
+            --magenta: #ef174d;
+            --surface: #ffffff;
+            --muted: #64748b;
+            --border: #dbe2ea;
+            --page: #eef2f7;
         }
-        .submission {
-            max-width: 600px;
-            margin: 2rem auto;
-            padding: 2rem;
-            background-color: white;
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            background: var(--page);
+            color: #172033;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        a { color: inherit; }
+
+        .topbar { background: var(--navy); color: white; }
+        .topbar-inner {
+            max-width: 1180px;
+            min-height: 68px;
+            margin: auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .08em;
+        }
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        nav { display: flex; flex-wrap: wrap; gap: 8px; }
+        nav a {
+            padding: 9px 12px;
             border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        nav a:hover { background: #374151; }
+
+        .market-hero {
+            padding: 72px 24px;
+            background:
+                repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 26px, transparent 26px 52px),
+                linear-gradient(135deg, #214ed0, #123da8 55%, #09267a);
+            color: white;
+        }
+        .market-hero-inner {
+            max-width: 1180px;
+            margin: auto;
+        }
+        .market-hero h1 {
+            max-width: 760px;
+            margin: 0 0 14px;
+            font-size: clamp(44px, 7vw, 76px);
+            line-height: .95;
+        }
+        .market-hero p {
+            max-width: 650px;
+            margin: 0;
+            color: #dbeafe;
+            line-height: 1.55;
+            font-size: 18px;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: auto;
+            padding: 56px 24px 72px;
+        }
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+        .section-heading h2 {
+            margin: 0;
+            font-size: 34px;
+        }
+        .section-heading p {
+            margin: 6px 0 0;
+            color: var(--muted);
+        }
+
+        .directory-tools {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .directory-search {
+            display: grid;
+            grid-template-columns: 1fr auto;
+        }
+        .directory-search input {
+            min-width: 0;
+            padding: 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-right: 0;
+            border-radius: 8px 0 0 8px;
+            font: inherit;
+        }
+        .directory-search button,
+        .submit {
+            border: 0;
+            border-radius: 0 8px 8px 0;
+            padding: 0 20px;
+            background: var(--blue);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .directory-search button:hover,
+        .submit:hover { background: var(--blue-dark); }
+        .company-count {
+            color: var(--muted);
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+        .company-card {
+            height: 100%;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: var(--surface);
+            box-shadow: 0 8px 28px rgba(15,23,42,.07);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .company-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 38px rgba(18,61,168,.16);
+        }
+        .company-card-accent {
+            height: 8px;
+            background: linear-gradient(90deg, var(--blue), var(--magenta));
+        }
+        .company-card-body { padding: 22px; }
+        .company-card h2 { margin: 0 0 12px; }
+        .company-card p {
+            color: var(--muted);
+            line-height: 1.5;
+        }
+        .company-card p:last-child { margin-bottom: 0; }
+        .empty {
+            grid-column: 1/-1;
+            padding: 30px;
+            border-radius: 12px;
+            background: white;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .submission {
+            max-width: 760px;
+            margin: 64px auto 0;
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 28px rgba(15,23,42,.07);
         }
         .submission h2 {
-            margin-bottom: 1rem;
-            font-size: 1.75rem;
+            margin: 0 0 8px;
+            font-size: 30px;
         }
-        .submission p {
-            margin-bottom: 2rem;
-            color: #6c757d;
+        .submission > p {
+            margin: 0 0 24px;
+            color: var(--muted);
         }
         .form-grid {
             display: grid;
-            gap: 1rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
         }
         .form-grid .field {
             display: flex;
             flex-direction: column;
         }
-        .form-grid .field.full {
-            grid-column: span 2;
-        }
+        .form-grid .field.full { grid-column: 1/-1; }
         .form-grid label {
-            margin-bottom: 0.5rem;
-            font-weight: bold;
+            margin-bottom: 7px;
+            color: #334155;
+            font-weight: 800;
         }
         .form-grid input,
         .form-grid textarea {
-            padding: 0.5rem;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font: inherit;
         }
-        .form-grid button.submit {
-            padding: 0.75rem;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
+        .form-grid input:focus,
+        .form-grid textarea:focus,
+        .directory-search input:focus {
+            outline: 3px solid rgba(18,61,168,.16);
+            border-color: var(--blue);
         }
-        .form-grid button.submit:hover {
-            background-color: #0056b3;
+        .form-grid .submit {
+            grid-column: 1/-1;
+            justify-self: start;
+            border-radius: 8px;
+            padding: 13px 22px;
         }
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background-color: #343a40;
-            color: white;
-            margin-top: 2rem;
-        }
-        
-    </style>
-</html>
 
+        footer {
+            padding: 28px 20px;
+            background: var(--navy);
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        @media (max-width: 950px) {
+            .company-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 620px) {
+            .topbar-inner { align-items: flex-start; flex-direction: column; padding-top: 14px; padding-bottom: 14px; }
+            nav { width: 100%; }
+            .market-hero { padding: 48px 20px; }
+            .section-heading { align-items: flex-start; flex-direction: column; }
+            .directory-tools { grid-template-columns: 1fr; }
+            .directory-search { grid-template-columns: 1fr; gap: 8px; }
+            .directory-search input { border: 1px solid #cbd5e1; border-radius: 8px; }
+            .directory-search button { min-height: 44px; border-radius: 8px; }
+            .company-grid { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-grid .field.full { grid-column: 1; }
+            .submission { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand"><span class="brand-mark">W</span> WISOFT LIMITED</div>
+            <nav aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'services' %}">Services</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="market-hero">
+        <div class="market-hero-inner">
+            <h1>Approved companies, connected.</h1>
+            <p>Browse the WISOFT marketplace and discover companies, locations and products they offer.</p>
+        </div>
+    </section>
+
+    <main>
+        <section id="company-directory">
+            <div class="section-heading">
+                <div>
+                    <h2>Company Market</h2>
+                    <p>Companies approved for marketing on WISOFT LIMITED.</p>
+                </div>
+            </div>
+
+            <div class="directory-tools">
+                <form method="get" class="directory-search">
+                    <input name="q" value="{{ search }}" type="search" placeholder="Search name, location or products" aria-label="Search companies">
+                    <button type="submit">Search</button>
+                </form>
+                <div class="company-count">{{ companies|length }} companies shown</div>
+            </div>
+
+            <div class="company-grid">
+                {% for company in companies %}
+                <article class="company-card">
+                    <div class="company-card-accent"></div>
+                    <div class="company-card-body">
+                        <h2>{{ company.name }}</h2>
+                        <p>{{ company.description|default:"No description provided." }}</p>
+                        <p><strong>About:</strong> {{ company.about|default:"Not provided." }}</p>
+                        <p><strong>Location:</strong> {{ company.location|default:"Not provided." }}</p>
+                        <p><strong>Products dealt with:</strong> {{ company.products_dealt|default:"Not provided." }}</p>
+                    </div>
+                </article>
+                {% empty %}
+                <div class="empty">No approved companies are available yet.</div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="submit-company" class="submission">
+            <h2>Market Your Company</h2>
+            <p>Submit your company details for WISOFT approval.</p>
+            {% for message in messages %}
+            <p role="alert">{{ message }}</p>
+            {% endfor %}
+            <form method="post" enctype="multipart/form-data" class="form-grid">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="name">Name of company *</label>
+                    <input id="name" name="name" maxlength="200" required>
+                </div>
+                <div class="field">
+                    <label for="logo">Company logo</label>
+                    <input id="logo" name="logo" type="file" accept="image/*">
+                </div>
+                <div class="field full">
+                    <label for="description">Description *</label>
+                    <textarea id="description" name="description" rows="3" required></textarea>
+                </div>
+                <div class="field full">
+                    <label for="about">About *</label>
+                    <textarea id="about" name="about" rows="4" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="location">Location *</label>
+                    <input id="location" name="location" maxlength="255" required>
+                </div>
+                <div class="field">
+                    <label for="products_dealt">Products dealt with *</label>
+                    <textarea id="products_dealt" name="products_dealt" rows="2" required></textarea>
+                </div>
+                <button type="submit" class="submit">Submit Company</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>&copy; {% now "Y" %} WISOFT LIMITED. All rights reserved.</footer>
+</body>
+</html>

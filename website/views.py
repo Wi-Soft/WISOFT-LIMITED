@@ -290,7 +290,7 @@ def orders(request):
     return render(request, 'Order.html', {'orders': orders, 'companies': companies})
 
 @never_cache
-def buy(request):
+def market(request):
     from django.contrib import messages
     from .models import Company
 

@@ -330,6 +330,13 @@ def buy(request):
         'companies': companies,
     })
 
+
+def hm_design(request):
+    from .models import Company
+
+    company = get_object_or_404(Company, slug='hm-design', is_active=True)
+    return render(request, 'HmDesign.html', {'company': company})
+
 @login_required(login_url='signin')
 def cart(request):
     from .models import Product

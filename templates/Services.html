@@ -1,58 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WISOFT Services</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#eef2ff}
+.app{display:flex;min-height:100vh}
+.sidebar{width:230px;background:linear-gradient(180deg,#1e1b9e,#5b21b6);color:white;padding:25px 18px}
+.logo{text-align:center;margin-bottom:30px}
+.logo h2{font-size:24px}
+.logo p{font-size:12px;opacity:.8}
+.sidebar a{display:block;color:white;text-decoration:none;padding:13px 15px;margin:7px 0;border-radius:10px}
+.sidebar a.active,.sidebar a:hover{background:#2563eb}
+.side-card{margin-top:35px;background:rgba(255,255,255,.15);padding:20px;border-radius:15px;text-align:center}
+main{flex:1;padding:22px;background:linear-gradient(135deg,#dbeafe,#f5f3ff)}
+header{display:flex;justify-content:space-between;align-items:center;gap:20px}
+header input{width:45%;padding:13px 20px;border:none;border-radius:25px;outline:none}
+.user{font-weight:bold}
+.hero{margin:20px 0;background:white;padding:24px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card,.panel{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.card h2{font-size:32px;margin:10px 0}
+.up{color:#16a34a;font-weight:bold}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:18px}
+.panel h3{margin-bottom:15px}
+.event{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eee}
+.circle{width:140px;height:140px;margin:15px auto;border:13px solid #22c55e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
+.center{text-align:center}
+.map{font-size:80px;text-align:center;padding:20px;opacity:.6}
+.service-note{color:#64748b;line-height:1.5}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.sidebar{display:none}header input{width:65%}}
+@media(max-width:550px){.cards{grid-template-columns:1fr}header{align-items:flex-start}.user{white-space:nowrap}}
+</style>
 </head>
 <body>
-    <header>
-        <h1>WISOFT LIMITED</h1>
-        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
-    </header>
+<div class="app">
+<aside class="sidebar">
+<div class="logo"><h1>W</h1><h2>WISOFT</h2><p>Build. Transform. Grow.</p></div>
+<a href="{% url 'home' %}">🏠 Home</a>
+<a href="{% url 'services' %}" class="active">🛠️ Services</a>
+<a href="{% url 'about' %}">📊 About</a>
+<a href="{% url 'buy' %}">🏢 Company Market</a>
+<a href="{% url 'hm_design' %}">📷 HM Design</a>
+<a href="{% url 'order' %}">📄 Orders</a>
+<div class="side-card">✅<br><br>Reliable Solutions<br>Every Step</div>
+</aside>
 
-    <nav id="main-navigation">
-        <a href="/about">About</a>
-        <a href="/services">Services</a>
-    </nav>
+<main>
+<header>
+<input id="service-search" type="text" placeholder="Search services...">
+<div class="user">WISOFT LIMITED</div>
+</header>
 
-    <main>
-        <h1>Our Services</h1>
-        <ul>
-            <li>Website design and development</li>
-            <li>Business digital solutions</li>
-            <li>Brand and marketing support</li>
-            <li>Custom web applications</li>
-        </ul>
-    </main>
+<section class="hero">
+<h2>🛠️ WISOFT Services</h2>
+<p>{{ services_intro }}</p><br>
+<h3>🌐 Digital Solutions Dashboard</h3>
+<p>Modern systems, clear visibility and dependable delivery.</p>
+</section>
 
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navigation = document.querySelector('#main-navigation');
+<section class="cards" id="service-cards">
+{% for service in services %}
+<div class="card" data-search="{{ service.name|lower }} {{ service.description|lower }}">
+<span>{{ service.icon }} {{ service.name }}</span>
+<h2>{{ service.value }}</h2>
+<span class="up">{{ service.change }}</span>
+</div>
+{% endfor %}
+</section>
 
-        menuToggle.addEventListener('click', () => {
-            const isOpen = navigation.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', isOpen);
-        });
-    </script>
+<section class="grid2">
+<div class="panel"><h3>📈 Service Growth Trend</h3><canvas id="trendChart"></canvas></div>
+<div class="panel"><h3>🌍 Solution Coverage</h3>
+<p>🟢 Digital 42.6% &nbsp;&nbsp; 🔵 Business 33.2%</p><br>
+<p>🟣 Custom 16.7% &nbsp;&nbsp; 🔴 Support 7.5%</p>
+<div class="map">🗺️</div></div>
+</section>
 
+<section class="grid3">
+<div class="panel"><h3>Recent Service Highlights</h3>
+{% for highlight in highlights %}
+<div class="event"><span>{{ highlight.icon }} {{ highlight.title }}</span><small>{{ highlight.time }}</small></div>
+{% endfor %}
+</div>
+
+<div class="panel center"><h3>Delivery Overview</h3>
+<div class="circle">{{ delivery_score }}%<small style="font-size:13px">{{ delivery_status }}</small></div>
+<p>✅ Projects Planned &nbsp; ✅ Quality Checked</p><br>
+<p>✅ Systems Monitored &nbsp; ✅ Support Active</p></div>
+
+<div class="panel"><h3>Service Capacity</h3><canvas id="barChart"></canvas><br>
+<p>🛠️ {{ active_services }} Active services &nbsp; 👥 {{ active_projects }} Projects</p><br>
+<p>📶 {{ response_time }} Response &nbsp; ✅ {{ availability }} Availability</p></div>
+</section>
+</main>
+</div>
+
+{{ trend_labels|json_script:"trend-labels" }}
+{{ trend_values|json_script:"trend-values" }}
+{{ capacity_labels|json_script:"capacity-labels" }}
+{{ capacity_values|json_script:"capacity-values" }}
+<script>
+const trendLabels = JSON.parse(document.getElementById('trend-labels').textContent);
+const trendValues = JSON.parse(document.getElementById('trend-values').textContent);
+const capacityLabels = JSON.parse(document.getElementById('capacity-labels').textContent);
+const capacityValues = JSON.parse(document.getElementById('capacity-values').textContent);
+
+new Chart(document.getElementById('trendChart'), {
+type: 'line',
+data: {
+labels: trendLabels,
+datasets: [{label:'Services', data:trendValues, borderColor:'#2563eb', backgroundColor:'rgba(37,99,235,.15)', fill:true, tension:.4}]
+}
+});
+
+new Chart(document.getElementById('barChart'), {
+type: 'bar',
+data: {
+labels: capacityLabels,
+datasets: [{label:'Capacity', data:capacityValues, backgroundColor:'#3b82f6', borderRadius:6}]
+},
+options:{plugins:{legend:{display:false}}}
+});
+
+document.getElementById('service-search').addEventListener('input', function () {
+    const query = this.value.trim().toLowerCase();
+    document.querySelectorAll('#service-cards .card').forEach(function (card) {
+        card.style.display = !query || card.dataset.search.includes(query) ? '' : 'none';
+    });
+});
+</script>
 </body>
 </html>
-
-
-<style>
-        body { margin: 0; font-family: Arial, sans-serif; }
-        header { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: #111827; color: white; }
-        header h1 { margin: 0; font-size: 1.25rem; }
-        nav { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: #f3f4f6; }
-        nav a { color: #111827; text-decoration: none; font-weight: 600; }
-        .menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 1.75rem; cursor: pointer; }
-        main { min-height: 60vh; padding: 1rem; }
-
-        @media (max-width: 600px) {
-            .menu-toggle { display: block; }
-            nav { display: none; flex-direction: column; align-items: flex-start; }
-            nav.open { display: flex; }
-        }
-    </style>

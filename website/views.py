@@ -125,7 +125,33 @@ def about(request):
 
 
 def services(request):
-    return render(request, 'Services.html')
+    services = [
+        {'icon': '🌐', 'name': 'Web Development', 'description': 'Responsive websites and web applications', 'value': '8+', 'change': 'Modern solutions'},
+        {'icon': '⚙️', 'name': 'Digital Systems', 'description': 'Custom business digital solutions', 'value': '12+', 'change': 'Growing delivery'},
+        {'icon': '🎨', 'name': 'Brand & Marketing', 'description': 'Brand and marketing support', 'value': '6+', 'change': 'Client focused'},
+        {'icon': '🛡️', 'name': 'Support', 'description': 'Reliable ongoing technical support', 'value': '24/7', 'change': 'Support ready'},
+    ]
+    highlights = [
+        {'icon': '🌐', 'title': 'Website solution delivered', 'time': '2m ago'},
+        {'icon': '⚙️', 'title': 'Custom system launched', 'time': '6m ago'},
+        {'icon': '🎨', 'title': 'Brand update completed', 'time': '13m ago'},
+        {'icon': '🛡️', 'title': 'Support request resolved', 'time': '17m ago'},
+    ]
+    return render(request, 'Services.html', {
+        'services_intro': 'Explore WISOFT website, business systems, branding and support services.',
+        'services': services,
+        'highlights': highlights,
+        'delivery_score': 98,
+        'delivery_status': 'On Track',
+        'active_services': len(services),
+        'active_projects': '12',
+        'response_time': '22ms',
+        'availability': '99.9%',
+        'trend_labels': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        'trend_values': [50, 70, 45, 90, 65, 80, 55],
+        'capacity_labels': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
+        'capacity_values': [4, 7, 5, 9, 6, 10, 7, 11, 8, 9, 6, 10],
+    })
 
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required

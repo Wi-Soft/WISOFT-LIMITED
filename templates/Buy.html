@@ -3,231 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT Company Market</title>
+    <title>Submit Your Company | WISOFT LIMITED</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        :root {
-            --navy: #111827;
-            --blue: #123da8;
-            --blue-dark: #09267a;
-            --magenta: #ef174d;
-            --paper: #f8fafc;
+        body {
+            background-color: #f8f9fa;
         }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { margin: 0; background: #eef2f7; color: #172033; font-family: Arial, Helvetica, sans-serif; }
-        a { color: inherit; }
-        .topbar { background: var(--navy); color: white; }
-        .topbar-inner { max-width: 1180px; min-height: 68px; margin: auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .08em; }
-        .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border: 2px solid white; border-radius: 50%; }
-        nav { display: flex; flex-wrap: wrap; gap: 8px; }
-        nav a { padding: 9px 12px; border-radius: 8px; text-decoration: none; font-weight: 700; }
-        nav a:hover { background: #374151; }
-        .banner-wrap { padding: 30px 20px 48px; background: linear-gradient(135deg, #dbe8ff, #fff 55%, #e9eef8); }
-        .banner { max-width: 620px; margin: auto; overflow: hidden; background: white; box-shadow: 0 24px 70px rgba(15,23,42,.22); }
-        .banner-hero {
-            position: relative;
-            min-height: 405px;
-            padding: 55px 35px 100px;
-            overflow: hidden;
-            color: white;
-            text-align: center;
-            background:
-                repeating-linear-gradient(45deg, rgba(255,255,255,.055) 0 26px, transparent 26px 52px),
-                linear-gradient(135deg, #214ed0 0%, #123da8 55%, #09267a 100%);
-        }
-        .banner-hero::after {
-            content: "";
-            position: absolute;
-            left: -10%;
-            right: -10%;
-            bottom: -95px;
-            height: 190px;
-            background: white;
-            transform: rotate(-4deg);
-        }
-        .banner-hero::before {
-            content: "";
-            position: absolute;
-            left: -15%;
-            right: -15%;
-            bottom: 3px;
-            height: 70px;
-            background: var(--magenta);
-            transform: rotate(7deg);
-            opacity: .9;
-        }
-        .banner-logo { position: relative; z-index: 2; width: 98px; height: 98px; margin: 0 auto 18px; display: grid; place-items: center; border: 7px solid white; border-radius: 50%; background: white; color: var(--blue-dark); font-size: 46px; font-weight: 900; }
-        .banner-logo span { font-size: 10px; color: var(--magenta); letter-spacing: .16em; }
-        .banner h1 { position: relative; z-index: 2; margin: 0; font-size: clamp(48px, 10vw, 72px); line-height: .9; letter-spacing: .035em; }
-        .slogans { position: relative; z-index: 3; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-        .slogans span { padding: 8px 18px; border-radius: 999px; background: white; color: #111827; font-weight: 900; font-size: 14px; letter-spacing: .08em; }
-        .banner-body { position: relative; z-index: 4; margin-top: -36px; padding: 0 48px 42px; background: white; }
-        .intro { display: grid; grid-template-columns: 44px 1fr; gap: 16px; margin-bottom: 34px; font-size: 15px; line-height: 1.55; }
-        .intro-accent { width: 34px; background: linear-gradient(#123da8 0 42%, #ef174d 42% 58%, #123da8 58%); }
-        .profile-section { margin-top: 28px; }
-        .section-title-row { display: flex; align-items: center; }
-        .section-title-row h2 { margin: 0; padding: 10px 18px; background: var(--blue-dark); color: white; font-size: 24px; white-space: nowrap; }
-        .section-line { height: 1px; flex: 1; background: #3d4658; }
-        .profile-section p { text-align: center; line-height: 1.45; }
-        .values { margin: 12px 0 0; padding: 0; list-style: none; columns: 2; max-width: 340px; }
-        .values li { margin: 3px 0; break-inside: avoid; }
-        .tagline { margin: 38px 0 0; padding-top: 24px; border-top: 1px solid #777; text-align: center; font-weight: 900; letter-spacing: .06em; }
-        .content { max-width: 1180px; margin: auto; padding: 56px 20px; }
-        .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-        .section-heading h2 { margin: 0; font-size: 34px; }
-        .section-heading p { margin: 5px 0 0; color: #64748b; }
-        .search { display: grid; grid-template-columns: 1fr auto; max-width: 560px; margin: 0 0 28px; }
-        .search input { min-width: 0; padding: 13px 15px; border: 1px solid #cbd5e1; border-right: 0; border-radius: 8px 0 0 8px; }
-        .search button { border: 0; border-radius: 0 8px 8px 0; padding: 0 22px; background: var(--blue); color: white; font-weight: 800; }
-        .market-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
-        .company-card { height: 100%; overflow: hidden; border: 1px solid #dbe2ea; border-radius: 16px; background: white; box-shadow: 0 8px 28px rgba(15,23,42,.07); }
-        .company-card-accent { height: 8px; background: linear-gradient(90deg, var(--blue), var(--magenta)); }
-        .company-card-body { padding: 22px; }
-        .company-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-        .company-logo { width: 64px; height: 64px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: #e8eefb; object-fit: cover; color: var(--blue-dark); font-size: 24px; font-weight: 900; }
-        .company-card h3 { margin: 0; }
-        .company-card p { color: #64748b; line-height: 1.5; }
-        .info-label { display: block; margin-bottom: 3px; color: #475569; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
-        .info { margin: 10px 0; color: #334155; }
-        .empty { grid-column: 1/-1; padding: 30px; border-radius: 12px; background: white; text-align: center; color: #64748b; }
-        .submission { margin-top: 60px; padding: 36px; border-radius: 18px; background: white; box-shadow: 0 12px 40px rgba(15,23,42,.08); }
-        .submission h2 { margin: 0 0 6px; }
-        .submission > p { color: #64748b; }
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
-        .field.full { grid-column: 1/-1; }
-        label { display: block; margin-bottom: 7px; font-weight: 800; }
-        input, textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; }
-        .submit { grid-column: 1/-1; justify-self: end; border: 0; border-radius: 8px; padding: 13px 24px; background: var(--blue); color: white; font-weight: 800; cursor: pointer; }
-        .message { max-width: 1180px; margin: 24px auto 0; padding: 12px 16px; border-radius: 8px; }
-        .message.success { background: #dcfce7; color: #166534; }
-        .message.error { background: #fee2e2; color: #991b1b; }
-        footer { padding: 28px 20px; background: var(--navy); color: #cbd5e1; text-align: center; }
-        @media (max-width: 850px) {
-            .market-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
-        }
-        @media (max-width: 620px) {
-            .topbar-inner { align-items: flex-start; flex-direction: column; padding-top: 14px; padding-bottom: 14px; }
-            nav { width: 100%; }
-            .banner-wrap { padding: 16px 10px 32px; }
-            .banner-hero { min-height: 330px; padding: 40px 18px 85px; }
-            .banner h1 { font-size: 48px; }
-            .banner-body { padding: 0 24px 32px; }
-            .intro { grid-template-columns: 24px 1fr; }
-            .intro-accent { width: 18px; }
-            .section-title-row h2 { font-size: 19px; }
-            .market-grid, .form-grid { grid-template-columns: 1fr; }
-            .field.full { grid-column: auto; }
-            .submission { padding: 24px 18px; }
-            .submit { grid-column: auto; justify-self: stretch; }
-            .search { grid-template-columns: 1fr; gap: 8px; }
-            .search input { border: 1px solid #cbd5e1; border-radius: 8px; }
-            .search button { border-radius: 8px; min-height: 44px; }
+        .submission {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
     </style>
 </head>
 <body>
-    <header class="topbar">
-        <div class="topbar-inner">
-            <div class="brand"><span class="brand-mark">W</span> WISOFT LIMITED</div>
-            <nav aria-label="Main navigation">
-                <a href="{% url 'home' %}">Home</a>
-                <a href="#company-directory">Companies</a>
-                <a href="#submit-company">Submit</a>
-            </nav>
-        </div>
-    </header>
-
     <main>
-        {% for message in messages %}
-        <div class="message {% if message.tags == 'success' %}success{% else %}error{% endif %}" role="alert">{{ message }}</div>
-        {% endfor %}
-
-        <section class="banner-wrap" aria-label="WISOFT company profile">
-            <article class="banner">
-                <div class="banner-hero">
-                    <div class="banner-logo">W<span>ISOFT</span></div>
-                    <h1>WISOFT</h1>
-                    <div class="slogans">
-                        <span>CREATE</span>
-                        <span>CONNECT</span>
-                        <span>INSPIRE</span>
-                    </div>
-                </div>
-                <div class="banner-body">
-                    <div class="intro">
-                        <div class="intro-accent" aria-hidden="true"></div>
-                        <div><strong>WISOFT LIMITED</strong> is a technology and digital solutions company focused on building dependable systems, modern websites and valuable business connections.</div>
-                    </div>
-
-                    <section class="profile-section">
-                        <div class="section-title-row"><h2>OUR VISION</h2><div class="section-line"></div></div>
-                        <p>To be a center of digital excellence, transforming ideas into impactful products and reliable experiences.</p>
-                    </section>
-
-                    <section class="profile-section">
-                        <div class="section-title-row"><h2>OUR MISSION</h2><div class="section-line"></div></div>
-                        <p>To deliver innovative technology solutions that connect people, businesses and lasting opportunities.</p>
-                    </section>
-
-                    <section class="profile-section">
-                        <div class="section-title-row"><h2>OUR CORE VALUES</h2><div class="section-line"></div></div>
-                        <ul class="values">
-                            <li>Creativity</li>
-                            <li>Integrity</li>
-                            <li>Innovation</li>
-                            <li>Excellence</li>
-                            <li>Professionalism</li>
-                        </ul>
-                    </section>
-
-                    <p class="tagline">WE CREATE. WE CONNECT. WE INSPIRE.</p>
-                </div>
-            </article>
-        </section>
-
-        <section id="company-directory" class="content">
-            <div class="section-heading">
-                <div>
-                    <h2>Company Directory</h2>
-                    <p>Discover approved companies and the products they deal in.</p>
-                </div>
-            </div>
-
-            <form method="get" class="search">
-                <input type="search" name="q" value="{{ search }}" placeholder="Search company, location, or products" aria-label="Search companies">
-                <button type="submit">Search</button>
-            </form>
-
-            <div class="market-grid">
-                {% for company in companies %}
-                <article class="company-card">
-                    <div class="company-card-accent"></div>
-                    <div class="company-card-body">
-                        <div class="company-card-header">
-                            {% if company.logo %}
-                            <img class="company-logo" src="{{ company.logo.url }}" alt="{{ company.name }} logo">
-                            {% else %}
-                            <div class="company-logo">{{ company.name|slice:":1"|upper }}</div>
-                            {% endif %}
-                            <h3>{{ company.name }}</h3>
-                        </div>
-                        <p>{{ company.description|default:"No description provided." }}</p>
-                        <p class="info"><span class="info-label">About</span>{{ company.about|default:"Not provided." }}</p>
-                        <p class="info"><span class="info-label">Location</span>{{ company.location|default:"Not provided." }}</p>
-                        <p class="info"><span class="info-label">Products dealt with</span>{{ company.products_dealt|default:"Not provided." }}</p>
-                    </div>
-                </article>
-                {% empty %}
-                <div class="empty">No approved companies are available.</div>
-                {% endfor %}
-            </div>
-
-            <section id="submit-company" class="submission">
-                <h2>Market Your Company</h2>
-                <p>Submit your company details for WISOFT approval.</p>
-                <form method="post" enctype="multipart/form-data" class="form-grid">
-                    {% csrf_token %}
+        <section id="submit-company" class="submission">
+            <h2>Market Your Company</h2>
+            <p>Submit your company details for WISOFT approval.</p>
+            <form method="post" enctype="multipart/form-data" class="form-grid">
+                {% csrf_token %}
                     <div>
                         <label for="name">Name of company *</label>
                         <input id="name" name="name" maxlength="200" required>

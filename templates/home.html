@@ -59,14 +59,17 @@
     <nav id="main-navigation">
         {% if session.user_email %}
             <span>Welcome, {{ session.user_name }}</span>
-            <a href="/dashboard">Dashboard</a>
             <a href="/logout">Logout</a>
         {% else %}
+        {% if request.user.is_authenticated %}
+            <span>Welcome, {{ request.user.get_full_name|default:request.user.username }}</span>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+        {% else %}
+            <span>Welcome, Guest</span>
+            
             <a href="/signin">Sign In</a>
             <a href="/signup">Sign Up</a>
         {% endif %}
-        <a href="{% url 'buy' %}">Company Market</a>
-        <a href="{% url 'hm_design' %}">HM Design</a>
     </nav>
 
     <main>

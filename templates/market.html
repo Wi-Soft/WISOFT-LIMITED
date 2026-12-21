@@ -295,23 +295,6 @@
                 </form>
                 <div class="company-count">{{ companies|length }} companies shown</div>
             </div>
-
-            <div class="company-grid">
-                {% for company in companies %}
-                <article class="company-card">
-                    <div class="company-card-accent"></div>
-                    <div class="company-card-body">
-                        <h2>{{ company.name }}</h2>
-                        <p>{{ company.description|default:"No description provided." }}</p>
-                        <p><strong>About:</strong> {{ company.about|default:"Not provided." }}</p>
-                        <p><strong>Location:</strong> {{ company.location|default:"Not provided." }}</p>
-                        <p><strong>Products dealt with:</strong> {{ company.products_dealt|default:"Not provided." }}</p>
-                    </div>
-                </article>
-                {% empty %}
-                <div class="empty">No approved companies are available yet.</div>
-                {% endfor %}
-            </div>
         </section>
 
         <section id="submit-company" class="submission">

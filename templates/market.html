@@ -8,6 +8,26 @@
 </head>
 <body>
     <main>
+        <section id="company-directory" style="max-width:1000px;margin:2rem auto;padding:0 1rem;">
+            <h1>Company Market</h1>
+            <form method="get" style="display:flex;gap:.5rem;margin:1rem 0;">
+                <input name="q" value="{{ search }}" placeholder="Search company, location, or products" style="flex:1;padding:.5rem;">
+                <button type="submit" class="submit">Search</button>
+            </form>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;">
+                {% for company in companies %}
+                <article style="padding:1rem;background:white;border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.1);">
+                    <h2>{{ company.name }}</h2>
+                    <p>{{ company.description|default:"No description provided." }}</p>
+                    <p><strong>About:</strong> {{ company.about|default:"Not provided." }}</p>
+                    <p><strong>Location:</strong> {{ company.location|default:"Not provided." }}</p>
+                    <p><strong>Products dealt with:</strong> {{ company.products_dealt|default:"Not provided." }}</p>
+                </article>
+                {% empty %}
+                <p>No approved companies are available yet.</p>
+                {% endfor %}
+            </div>
+        </section>
         <section id="submit-company" class="submission">
             <h2>Market Your Company</h2>
             <p>Submit your company details for WISOFT approval.</p>

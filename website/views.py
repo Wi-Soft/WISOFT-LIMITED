@@ -333,7 +333,7 @@ def market(request):
             | Q(location__icontains=search)
             | Q(products_dealt__icontains=search)
         )
-    return render(request, 'Buy.html', {
+    return render(request, 'market.html', {
         'search': search,
         'companies': companies,
     })

@@ -42,7 +42,8 @@ header input{width:45%;padding:13px 20px;border:none;border-radius:25px;outline:
 <aside class="sidebar">
 <div class="logo"><h1>W</h1><h2>WISOFT</h2><p>Build. Transform. Grow.</p></div>
 <a href="{% url 'home' %}">🏠 Home</a>
-<a href="{% url 'services' %}" class="active">🛠️ Services</a>
+<a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} class="active"{% endif %}>📊 Dashboard</a>
+<a href="{% url 'services' %}"{% if request.resolver_match.url_name == 'services' %} class="active"{% endif %}>🛠️ Services</a>
 <a href="{% url 'about' %}">📊 About</a>
 <a href="{% url 'buy' %}">🏢 Company Market</a>
 <a href="{% url 'hm_design' %}">📷 HM Design</a>

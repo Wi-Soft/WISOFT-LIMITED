@@ -124,7 +124,7 @@ def about(request):
     return render(request, 'About.html')
 
 
-def services(request):
+def services_context():
     services = [
         {'icon': '🌐', 'name': 'Web Development', 'description': 'Responsive websites and web applications', 'value': '8+', 'change': 'Modern solutions'},
         {'icon': '⚙️', 'name': 'Digital Systems', 'description': 'Custom business digital solutions', 'value': '12+', 'change': 'Growing delivery'},
@@ -137,7 +137,7 @@ def services(request):
         {'icon': '🎨', 'title': 'Brand update completed', 'time': '13m ago'},
         {'icon': '🛡️', 'title': 'Support request resolved', 'time': '17m ago'},
     ]
-    return render(request, 'Services.html', {
+    return {
         'services_intro': 'Explore WISOFT website, business systems, branding and support services.',
         'services': services,
         'highlights': highlights,
@@ -151,7 +151,11 @@ def services(request):
         'trend_values': [50, 70, 45, 90, 65, 80, 55],
         'capacity_labels': ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'],
         'capacity_values': [4, 7, 5, 9, 6, 10, 7, 11, 8, 9, 6, 10],
-    })
+    }
+
+
+def services(request):
+    return render(request, 'Services.html', services_context())
 
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
@@ -199,30 +203,7 @@ def signout(request):
 @login_required(login_url='signin')
 @never_cache
 def dashboard(request):
-    from django.db.models import Sum
-    from .models import Category, Product, StockMovement
-
-    total_tiles = Product.objects.count()
-    total_stock = Product.objects.aggregate(total=Sum('stock'))['total'] or 0
-    low_stock_count = sum(1 for product in Product.objects.all() if product.is_low_stock)
-    total_categories = Category.objects.count()
-    sales = StockMovement.objects.filter(movement_type='OUT')
-    total_sales = sales.aggregate(total=Sum('quantity'))['total'] or 0
-    total_orders = sales.count()
-    total_revenue = sum(order.total_amount for order in sales.select_related('product'))
-    total_workers = User.objects.count()
-
-    tiles = [
-        {'title': 'Tile Products', 'value': f'{total_tiles}', 'subtitle': 'Admin-added tile products', 'badge_color': 'primary'},
-        {'title': 'Tiles Sold', 'value': f'{total_sales}', 'subtitle': 'Total units sold', 'badge_color': 'success'},
-        {'title': 'Sales Orders', 'value': f'{total_orders}', 'subtitle': 'Completed sales movements', 'badge_color': 'info'},
-        {'title': 'Sales Revenue', 'value': f'KES {total_revenue:,.2f}', 'subtitle': 'Total order value', 'badge_color': 'success'},
-        {'title': 'Workers', 'value': f'{total_workers}', 'subtitle': 'Registered users', 'badge_color': 'warning'},
-        {'title': 'Stock on Hand', 'value': f'{total_stock}', 'subtitle': 'Available units', 'badge_color': 'danger'},
-        {'title': 'Low Stock', 'value': f'{low_stock_count}', 'subtitle': 'Products needing attention', 'badge_color': 'danger'},
-        {'title': 'Categories', 'value': f'{total_categories}', 'subtitle': 'Tile categories', 'badge_color': 'secondary'},
-    ]
-    return render(request, 'dashboard.html', {'tiles': tiles})
+    return render(request, 'Services.html', services_context())
 
 @login_required(login_url='signin')
 def order(request):

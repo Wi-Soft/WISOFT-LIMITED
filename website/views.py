@@ -11,6 +11,7 @@ from django.db.models import Q, Min
 from decimal import Decimal
 
 
+@login_required(login_url='signin')
 def home(request):
     from django.contrib import messages
     from django.db.models import Avg, Count

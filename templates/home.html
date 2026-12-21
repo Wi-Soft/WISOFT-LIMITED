@@ -57,19 +57,11 @@
     </header>
 
     <nav id="main-navigation">
-        {% if session.user_email %}
-            <span>Welcome, {{ session.user_name }}</span>
-            <a href="/logout">Logout</a>
-        {% else %}
-        {% if request.user.is_authenticated %}
-            <span>Welcome, {{ request.user.get_full_name|default:request.user.username }}</span>
-            <a href="{% url 'dashboard' %}">Dashboard</a>
-        {% else %}
-            <span>Welcome, Guest</span>
-            
-            <a href="/signin">Sign In</a>
-            <a href="/signup">Sign Up</a>
-        {% endif %}
+        <span>Welcome, {{ request.user.get_full_name|default:request.user.username }}</span>
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+        <a href="{% url 'services' %}">Services</a>
+        <a href="{% url 'buy' %}">Company Market</a>
+        <a href="{% url 'logout' %}">Logout</a>
     </nav>
 
     <main>
@@ -98,25 +90,6 @@
                 <a href="{% url 'buy' %}">View the full market →</a>
             </div>
 
-            <div class="market-grid">
-                {% for company in market_companies %}
-                <article class="market-card">
-                    <div class="market-card-header">
-                        {% if company.logo %}
-                        <img class="market-logo" src="{{ company.logo.url }}" alt="{{ company.name }} logo">
-                        {% else %}
-                        <div class="market-logo">{{ company.name|slice:":1"|upper }}</div>
-                        {% endif %}
-                        <h3>{{ company.name }}</h3>
-                    </div>
-                    <p>{{ company.description|default:"Company details coming soon."|truncatechars:110 }}</p>
-                    {% if company.location %}<p class="market-meta"><strong>Location:</strong> {{ company.location }}</p>{% endif %}
-                    {% if company.products_dealt %}<p class="market-meta"><strong>Deals in:</strong> {{ company.products_dealt|truncatechars:90 }}</p>{% endif %}
-                </article>
-                {% empty %}
-                <p>Approved companies will appear here once available.</p>
-                {% endfor %}
-            </div>
         </section>
 
         <section class="hero" style="max-width:520px">

@@ -586,7 +586,7 @@ def remove_tile_from_cart(request, tile_id):
 
 
 def loader(request):
-    return render(request, 'loader.html')
+    return render(request, 'loader')
 
 
 def tile_checkout(request):

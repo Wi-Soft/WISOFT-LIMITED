@@ -101,6 +101,8 @@ header input{width:45%;padding:13px 20px;border:none;border-radius:25px;outline:
 </main>
 </div>
 
+{% include 'footer.html' %}
+
 {{ trend_labels|json_script:"trend-labels" }}
 {{ trend_values|json_script:"trend-values" }}
 {{ capacity_labels|json_script:"capacity-labels" }}

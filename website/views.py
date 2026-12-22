@@ -585,6 +585,10 @@ def remove_tile_from_cart(request, tile_id):
     return redirect('tile_cart')
 
 
+def loader(request):
+    return render(request, 'loader.html')
+
+
 def tile_checkout(request):
     from django.contrib import messages
     from .models import Tile, TileShopOrder, TileShopOrderItem

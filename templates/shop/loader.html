@@ -1,83 +1,167 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>WISOFT LIMITED</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading | Render</title>
     <style>
         * {
-            margin: 0;
-            padding: 0;
             box-sizing: border-box;
         }
 
+        html,
         body {
-            background: #151515;
-            color: white;
-            height: 100vh;
+            width: 100%;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            overflow-x: hidden;
+            background:
+                repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0, rgba(255,255,255,.018) 1px, transparent 1px, transparent 3px),
+                #08090a;
+            color: #a7a7a7;
+            font-family: "Courier New", monospace;
+        }
+
+        .screen {
+            width: 100%;
+            min-height: 100vh;
+            padding: 34px 4.5% 28px;
+        }
+
+        .brand {
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-family: Arial, sans-serif;
+            gap: 10px;
+            color: #f3f3f3;
+            font: 700 22px/1 Arial, sans-serif;
         }
 
-        .loader {
-            text-align: center;
-            width: 85%;
-            max-width: 400px;
+        .render-mark {
+            width: 20px;
+            height: 18px;
+            border: 3px solid #f2f2f2;
+            border-radius: 15px 15px 5px 5px;
+            border-bottom: 0;
+            position: relative;
         }
 
-        h1 {
-            font-size: 38px;
-            margin-bottom: 15px;
+        .render-mark::after {
+            content: "";
+            position: absolute;
+            left: -4px;
+            bottom: -2px;
+            width: 10px;
+            height: 10px;
+            background: #08090a;
+            border-right: 3px solid #f2f2f2;
+            border-bottom: 3px solid #f2f2f2;
+            transform: rotate(45deg);
         }
 
-        h1 span {
-            color: #d6a85f;
-        }
-
-        p {
-            color: #ccc;
-            margin-bottom: 25px;
-        }
-
-        .progress {
+        .terminal {
             width: 100%;
-            height: 5px;
-            background: #444;
-            border-radius: 10px;
-            overflow: hidden;
+            max-width: 820px;
+            margin-top: 62px;
         }
 
-        .bar {
-            width: 0;
-            height: 100%;
-            background: #d6a85f;
-            animation: loading 2.5s ease forwards;
+        .log {
+            height: 32px;
+            white-space: nowrap;
+            color: #8d8d8d;
+            font-size: 16px;
+            letter-spacing: 1.1px;
         }
 
-        @keyframes loading {
-            to { width: 100%; }
+        .log.accent {
+            color: #c6c6c6;
+        }
+
+        .ascii-wrap {
+            height: 190px;
+            display: flex;
+            align-items: center;
+            margin: 8px 0 8px;
+        }
+
+        .ascii {
+            margin: 0;
+            color: #999;
+            font: 700 clamp(8px, 1.45vw, 15px)/1.05 "Courier New", monospace;
+            letter-spacing: 1px;
+            text-shadow: 0 0 3px #777;
+            white-space: pre;
+            opacity: .95;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 17px;
+            margin-left: 6px;
+            vertical-align: -2px;
+            background: #bdbdbd;
+            animation: blink .8s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            .screen {
+                padding: 24px 20px;
+            }
+
+            .terminal {
+                margin-top: 48px;
+            }
+
+            .log {
+                height: 28px;
+                font-size: 12px;
+                letter-spacing: .5px;
+            }
+
+            .ascii-wrap {
+                height: 145px;
+            }
         }
     </style>
 </head>
-
 <body>
-    <div class="loader">
-        <h1>WISOFT<span>.</span></h1>
-        <p>Welcome to Our Wisoft Platform</p>
-        
-
-        <div class="progress">
-            <div class="bar"></div>
+    <main class="screen">
+        <div class="brand">
+            <span class="render-mark" aria-hidden="true"></span>
+            <span>Render</span>
         </div>
 
-        <p style="margin-top:20px;">
-            Preparing your experience...
-        </p>
-    </div>
+        <section class="terminal" aria-label="Loading">
+            <div class="log accent">19:24:12 INCOMING HTTP REQUEST DETECTED . . .</div>
+            <div class="log">19:24:15 SERVICE WAKING UP . . .</div>
+
+            <div class="ascii-wrap" aria-hidden="true">
+<pre class="ascii">W I S O F T  L I M I T E D
+============================
+     DEPLOYMENT TERMINAL</pre>
+            </div>
+
+            <div id="boot-lines">
+                <div class="log">19:24:19 ALLOCATING COMPUTE RESOURCES <span class="dots">. . .</span></div>
+                <div class="log">19:24:22 PREPARING INSTANCE FOR INITIALIZATION <span class="dots">. . .</span></div>
+                <div class="log">19:24:26 STARTING THE INSTANCE <span class="dots">. . .</span></div>
+                <div class="log">19:24:32 ENVIRONMENT VARIABLES INJECTED <span class="dots">. . .</span></div>
+                <div class="log">19:24:34 FINALIZING STARTUP <span class="dots">. . .</span></div>
+                <div class="log">19:24:36 OPTIMIZING DEPLOYMENT <span class="dots">. . .</span></div>
+                <div class="log accent">19:24:38 STEADY_HANDS. CLEAN_LOGS. YOUR_APP_IS_ALMOST_LIVE <span class="cursor"></span></div>
+            </div>
+        </section>
+    </main>
 
     <script>
-        setTimeout(function() {
+        setTimeout(function () {
             window.location.replace("{{ destination|escapejs }}");
         }, 2500);
     </script>

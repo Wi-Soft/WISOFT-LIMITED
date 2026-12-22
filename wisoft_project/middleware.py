@@ -19,8 +19,8 @@ class NavigationLoaderMiddleware:
         if (document.getElementById('navigation-loader-overlay')) return;
         var overlay = document.createElement('div');
         overlay.id = 'navigation-loader-overlay';
-        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#151515;color:white;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif';
-        overlay.innerHTML = '<div style="text-align:center"><h1>TILES<span style="color:#d6a85f">.</span></h1><p>Preparing your experience...</p></div>';
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#08090a;color:#b5b5b5;display:flex;align-items:flex-start;padding:34px 4.5%;font-family:"Courier New",monospace';
+        overlay.innerHTML = '<div><div style="color:#f3f3f3;font:bold 22px Arial,sans-serif;margin-bottom:62px">▰ Render</div><div>19:24:12 INCOMING HTTP REQUEST DETECTED . . .</div><div style="margin-top:18px">19:24:15 SERVICE WAKING UP . . .</div><div style="margin-top:36px">19:24:38 STEADY_HANDS. CLEAN_LOGS. YOUR_APP_IS_ALMOST_LIVE</div></div>';
         document.body.appendChild(overlay);
     }
 

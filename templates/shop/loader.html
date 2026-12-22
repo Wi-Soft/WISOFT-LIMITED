@@ -77,7 +77,7 @@
 
     <script>
         setTimeout(function() {
-            window.location.href = "/";
+            window.location.replace("{{ destination|escapejs }}");
         }, 2500);
     </script>
 </body>

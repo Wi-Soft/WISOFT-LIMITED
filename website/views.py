@@ -5,6 +5,7 @@ from django.contrib.auth.models import User
 from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
 from django.shortcuts import redirect, render, get_object_or_404
+from django.utils.http import url_has_allowed_host_and_scheme
 from .forms import RegistrationForm
 from django.db import transaction
 from django.db.models import Q, Min
@@ -586,7 +587,12 @@ def remove_tile_from_cart(request, tile_id):
 
 
 def loader(request):
-    return render(request, 'shop/loader.html')
+    destination = request.GET.get('next', '/')
+    if not url_has_allowed_host_and_scheme(destination, allowed_hosts={request.get_host()}):
+        destination = '/'
+    if destination.startswith('/loader/'):
+        destination = '/'
+    return render(request, 'shop/loader.html', {'destination': destination})
 
 
 def tile_checkout(request):

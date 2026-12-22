@@ -22,9 +22,9 @@ class RegistrationTests(TestCase):
         self.assertTrue(user.check_password('V3ryStrongPassword!'))
 
 
-class BuyPageTests(TestCase):
+class MarketPageTests(TestCase):
     def test_company_can_be_submitted_for_marketplace_approval(self):
-        response = self.client.post(reverse('buy'), {
+        response = self.client.post(reverse('market'), {
             'name': 'Apex Supplies',
             'description': 'Construction and hardware supplier.',
             'about': 'A local supplier serving builders and contractors.',
@@ -32,13 +32,13 @@ class BuyPageTests(TestCase):
             'products_dealt': 'Tiles, cement, plumbing supplies',
         })
 
-        self.assertRedirects(response, reverse('buy'))
+        self.assertRedirects(response, reverse('market'))
         company = Company.objects.get(name='Apex Supplies')
         self.assertFalse(company.is_active)
         self.assertEqual(company.location, 'Nairobi, Kenya')
         self.assertEqual(company.products_dealt, 'Tiles, cement, plumbing supplies')
 
-    def test_approved_company_details_are_displayed_on_buy_page(self):
+    def test_approved_company_details_are_displayed_on_market_page(self):
         company = Company.objects.create(
             name='Apex Supplies',
             slug='apex-supplies',
@@ -55,7 +55,7 @@ class BuyPageTests(TestCase):
             is_active=False,
         )
 
-        response = self.client.get(reverse('buy'))
+        response = self.client.get(reverse('market'))
 
         self.assertContains(response, company.name)
         self.assertContains(response, company.description)

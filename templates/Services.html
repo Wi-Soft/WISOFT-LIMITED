@@ -45,7 +45,7 @@ header input{width:45%;padding:13px 20px;border:none;border-radius:25px;outline:
 <a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} class="active"{% endif %}>📊 Dashboard</a>
 <a href="{% url 'services' %}"{% if request.resolver_match.url_name == 'services' %} class="active"{% endif %}>🛠️ Services</a>
 <a href="{% url 'about' %}">📊 About</a>
-<a href="{% url 'buy' %}">🏢 Company Market</a>
+<a href="{% url 'market' %}">🏢 Company Market</a>
 <a href="{% url 'hm_design' %}">📷 HM Design</a>
 <a href="{% url 'order' %}">📄 Orders</a>
 <div class="side-card">✅<br><br>Reliable Solutions<br>Every Step</div>

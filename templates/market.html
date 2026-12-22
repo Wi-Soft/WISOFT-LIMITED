@@ -280,7 +280,36 @@
     </section>
 
     <main>
-
+        <section>
+            <div class="section-heading">
+                <div>
+                    <h2>Company directory</h2>
+                    <p>Companies approved for the WISOFT marketplace.</p>
+                </div>
+            </div>
+            <form method="get" class="directory-tools">
+                <div class="directory-search">
+                    <input type="search" name="q" value="{{ search }}" placeholder="Search companies, locations or products" aria-label="Search companies">
+                    <button type="submit">Search</button>
+                </div>
+                <div class="company-count">{{ companies|length }} companies</div>
+            </form>
+            <div class="company-grid">
+                {% for company in companies %}
+                <article class="company-card">
+                    <div class="company-card-accent"></div>
+                    <div class="company-card-body">
+                        <h2>{{ company.name }}</h2>
+                        {% if company.description %}<p>{{ company.description }}</p>{% endif %}
+                        {% if company.location %}<p><strong>Location:</strong> {{ company.location }}</p>{% endif %}
+                        {% if company.products_dealt %}<p><strong>Products:</strong> {{ company.products_dealt }}</p>{% endif %}
+                    </div>
+                </article>
+                {% empty %}
+                <p class="empty">No approved companies found.</p>
+                {% endfor %}
+            </div>
+        </section>
 
         <section id="submit-company" class="submission">
             <h2>Market Your Company</h2>

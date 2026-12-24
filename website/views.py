@@ -118,12 +118,12 @@ def home(request):
         'market_companies': companies,
     })
 
-def fooder(request):
-    return render(request, 'fooder.html')
 
 def about(request):
     return render(request, 'About.html')
 
+
+### Services generate AI ###
 
 def services_context():
     services = [
@@ -165,6 +165,9 @@ from django.contrib.auth.decorators import login_required
 def dashboard_view(request):
     return redirect('dashboard')
 
+
+### Register ###
+
 def register(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
@@ -200,94 +203,13 @@ def signout(request):
     logout(request)
     return redirect('home')
 
+## Dashboard ##
 
 @login_required(login_url='signin')
 @never_cache
 def dashboard(request):
     return render(request, 'Services.html', services_context())
 
-@login_required(login_url='signin')
-def order(request):
-    from django.urls import reverse
-    from django.contrib import messages
-    from .models import Company, Product, StockMovement
-
-    selected_product = None
-
-    product_id = request.GET.get('product') or request.GET.get('tile') or request.POST.get('product')
-    ordered_quantity = request.GET.get('quantity')
-
-    try:
-        ordered_quantity = int(ordered_quantity) if ordered_quantity else 1
-    except (TypeError, ValueError):
-        ordered_quantity = 1
-
-    if product_id:
-        selected_product = get_object_or_404(Product, id=product_id)
-        request.session['selected_product_id'] = selected_product.id
-    else:
-        selected_product_id = request.session.get('selected_product_id')
-        if selected_product_id:
-            selected_product = Product.objects.filter(id=selected_product_id).first()
-        if not selected_product:
-            selected_product = Product.objects.order_by('-created_at').first()
-
-    if request.method == 'POST':
-        product = get_object_or_404(Product, id=request.POST.get('product'))
-        try:
-            quantity = int(request.POST.get('quantity', 1))
-        except (TypeError, ValueError):
-            quantity = 0
-
-        if quantity < 1:
-            messages.error(request, 'Please enter a valid quantity.')
-        elif quantity > product.stock:
-            messages.error(request, f'Only {product.stock} units are available.')
-        else:
-            product.stock -= quantity
-            product.save(update_fields=['stock'])
-            StockMovement.objects.create(
-                product=product,
-                movement_type='OUT',
-                quantity=quantity,
-                note=f'Order placed by {request.user.username}',
-            )
-            messages.success(request, 'Your tile order was placed successfully.')
-            return redirect(f"{reverse('order')}?product={product.id}&ordered=1")
-
-        selected_product = product
-
-    orders = StockMovement.objects.select_related('product').filter(
-        movement_type='OUT'
-    ).order_by('-created_at')
-
-    companies = Company.objects.filter(is_active=True).order_by('name')
-    search = request.GET.get('q', '').strip()
-    if search:
-        companies = companies.filter(
-            Q(name__icontains=search)
-            | Q(description__icontains=search)
-            | Q(location__icontains=search)
-            | Q(products_dealt__icontains=search)
-        )
-
-    return render(request, 'Order.html', {
-        'selected_product': selected_product,
-        'ordered_quantity': ordered_quantity,
-        'selected_total': selected_product.price * ordered_quantity if selected_product else 0,
-        'orders': orders,
-        'companies': companies,
-        'search': search,
-    })
-
-
-@login_required(login_url='signin')
-def orders(request):
-    from .models import Company, StockMovement
-
-    orders = StockMovement.objects.select_related('product').all().order_by('-created_at')
-    companies = Company.objects.filter(is_active=True).order_by('name')
-    return render(request, 'Order.html', {'orders': orders, 'companies': companies})
 
 @never_cache
 def market(request):
@@ -339,13 +261,6 @@ def market(request):
     })
 
 
-def hm_design(request):
-    from .models import Company
-
-    company = get_object_or_404(Company, slug='hm-design', is_active=True)
-    return render(request, 'HmDesign.html', {'company': company})
-
-
 
 
 
@@ -356,3 +271,6 @@ def contact(request):
 
 def footer(request):
     return render(request, 'footer.html')
+
+def project(request):
+    return render(request, 'shop/project.html')

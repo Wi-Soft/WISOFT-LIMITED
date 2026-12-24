@@ -11,9 +11,7 @@ urlpatterns = [
     path('logout/', views.signout, name='logout'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('footer/', views.footer, name='footer'),
-    path('order/', views.order, name='order'),
-    path('hm-design/', views.hm_design, name='hm_design'),
-    path('my-orders/', views.orders, name='my_orders'),
     path('market/', views.market, name='market'),
     path('contact/', views.contact, name='contact'),
+    path('project/', views.project, name='project'),
 ]

@@ -15,5 +15,6 @@ urlpatterns = [
     path('market/', views.market, name='market'),
     path('contact/', views.contact, name='contact'),
     path('project/', views.project, name='project'),
+    path('header/', views.header, name='header'),
 
 ]

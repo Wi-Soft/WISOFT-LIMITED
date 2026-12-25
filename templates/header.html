@@ -1,0 +1,215 @@
+<style>
+    :root {
+        --ink: #101828;
+        --navy: #111827;
+        --muted: #667085;
+        --blue: #2563eb;
+        --cyan: #22d3ee;
+        --line: rgba(16, 24, 40, 0.08);
+    }
+
+    body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.86);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+    }
+
+    .header-container {
+        width: min(1180px, calc(100% - 40px));
+        height: 82px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 28px;
+    }
+
+    .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 850;
+        letter-spacing: -0.04em;
+        white-space: nowrap;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        color: white;
+        background: linear-gradient(135deg, var(--blue), var(--cyan));
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+        font-size: 18px;
+    }
+
+    .logo > span:last-child > span { color: var(--blue); }
+
+    .navigation {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .navigation a {
+        padding: 10px 12px;
+        color: #475467;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 10px;
+        transition: color 180ms ease, background 180ms ease;
+    }
+
+    .navigation a:hover,
+    .navigation a.active { color: var(--blue); background: #eff6ff; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .logout-link {
+        color: #475467;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 700;
+        padding: 10px 8px;
+    }
+
+    .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: white !important;
+        text-decoration: none;
+        padding: 11px 16px;
+        border-radius: 12px;
+        background: var(--navy);
+        font-size: 14px;
+        font-weight: 800;
+        box-shadow: 0 8px 20px rgba(17, 24, 39, 0.18);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(17, 24, 39, 0.24); }
+    .navigation a.cta { color: white !important; background: var(--navy); }
+
+    .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        color: var(--ink);
+        cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle span::before,
+    .menu-toggle span::after {
+        width: 20px;
+        height: 2px;
+        display: block;
+        margin: auto;
+        border-radius: 2px;
+        background: currentColor;
+        transition: 180ms ease;
+    }
+
+    .menu-toggle span { position: relative; }
+    .menu-toggle span::before,
+    .menu-toggle span::after { content: ""; position: absolute; left: 0; }
+    .menu-toggle span::before { top: -6px; }
+    .menu-toggle span::after { top: 6px; }
+    .menu-toggle[aria-expanded="true"] span { background: transparent; }
+    .menu-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span::after { top: 0; transform: rotate(-45deg); }
+    .mobile-only { display: none; }
+
+    @media (max-width: 980px) {
+        .header-container { height: 72px; width: min(100% - 28px, 1180px); }
+        .menu-toggle { display: grid; place-items: center; margin-left: auto; }
+        .navigation {
+            position: absolute;
+            top: 64px;
+            left: 14px;
+            right: 14px;
+            display: grid;
+            gap: 4px;
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 18px 50px rgba(16,24,40,0.16);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: 180ms ease;
+        }
+        .navigation.open { opacity: 1; visibility: visible; transform: translateY(0); }
+        .navigation a { padding: 12px 14px; }
+        .header-actions { display: none; }
+        .mobile-only { display: block; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition: none !important; }
+    }
+</style>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="{% url 'index' %}" class="logo" aria-label="Wisoft Limited home">
+            <span class="logo-mark" aria-hidden="true">W</span>
+            <span>Wi<span>soft</span></span>
+        </a>
+
+        <nav class="navigation" id="navigation" aria-label="Primary navigation">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'market' %}">Market</a>
+            <a href="{% url 'project' %}">Projects</a>
+            <a href="{% url 'services' %}">Services</a>
+            <a href="{% url 'contact' %}">Contact</a>
+            <a href="{% url 'logout' %}" class="mobile-only">Logout</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="{% url 'logout' %}" class="logout-link">Logout</a>
+        </div>
+
+        <button class="menu-toggle" id="headerMenuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">
+            <span aria-hidden="true"></span>
+        </button>
+    </div>
+</header>
+
+<script>
+    const headerMenuToggle = document.getElementById('headerMenuToggle');
+    const headerNavigation = document.getElementById('navigation');
+
+    headerMenuToggle.addEventListener('click', () => {
+        const isOpen = headerMenuToggle.getAttribute('aria-expanded') === 'true';
+        headerMenuToggle.setAttribute('aria-expanded', String(!isOpen));
+        headerNavigation.classList.toggle('open', !isOpen);
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.header-container')) {
+            headerMenuToggle.setAttribute('aria-expanded', 'false');
+            headerNavigation.classList.remove('open');
+        }
+    });
+</script>

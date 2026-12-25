@@ -1,132 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
+{% extends 'shop/base.html' %}
 
-</head>
-<body>
-    <header>
-        <h1>WISOFT LIMITED</h1>
-        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="main-navigation">☰</button>
-    </header>
+{% block title %}Shop Tiles | TileHouse{% endblock %}
 
-    <nav id="main-navigation">
-        <a href="{% url 'dashboard' %}">Dashboard</a>
-        <a href="{% url 'services' %}">Services</a>
-        <a href="{% url 'market' %}">Company Market</a>
-        <a href="{% url 'about' %}">About</a>
-        <a href="{% url 'contact' %}">Contact</a>
-        <a href="{% url 'logout' %}">Logout</a>
-    </nav>
+{% block content %}
 
-    <main>
-        <section class="hero">
-            <h1>Welcome to Wisoft Company Limited</h1>
-            <p>We build fast, secure, and engaging digital experiences for modern businesses.</p>
-        </section>
+<section style="background:#263e5c;color:white;padding:70px 8%"><h1>Discover Beautiful Tiles</h1><p>Premium tiles for homes, offices and commercial spaces.</p></section>
 
-        <section class="feature-grid" aria-label="Our capabilities">
-            {% for tile in tiles %}
-            <article class="feature-card" style="--tile-color: {{ tile.color }}">
-                <div class="feature-icon">{{ tile.icon }}</div>
-                <strong>{{ tile.value }}</strong>
-                <h2>{{ tile.title }}</h2>
-                <p>{{ tile.description }}</p>
-            </article>
-            {% endfor %}
-        </section>
+<section class="container">
+    <form class="search" method="get"><input name="search" value="{{ search }}" placeholder="Search tiles">
+        
+        <button class="btn" type="submit">Search</button>
+    
+    </form>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:25px"><a class="btn" href="{% url 'tile_shop' %}">All</a>{% for category in categories %}<a class="btn" href="?category={{ category|urlencode }}">{{ category }}</a>
+        
+        {% endfor %}</div>
 
+    <div class="grid">
 
+    {% for tile in tiles %}
+        <article class="card">
+            {% if tile.image_url %}<img src="{{ tile.image_url }}" alt="{{ tile.name }}">{% else %}<img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600" alt="Tile">{% endif %}
+            <div class="card-body"><h3>{{ tile.name }}</h3><p>{{ tile.brand }} · {{ tile.size }}</p><p>{{ tile.material }} · {{ tile.color }} · {{ tile.finish }}</p><p class="price">KSh {{ tile.price|floatformat:2 }}</p><p>{% if tile.stock > 0 %}{{ tile.stock }} available{% else %}Out of stock{% endif %}</p>
+            <form method="post" action="{% url 'add_tile_to_cart' tile.id %}">{% csrf_token %}<button class="btn" type="submit" {% if tile.stock == 0 %}disabled{% endif %}>Add to Cart</button></form>
+            </div>
+        </article>
+    {% empty %}<p>No tiles found.</p>{% endfor %}
+    </div>
+</section>
 
-        <section class="hero" style="max-width:520px">
-            <h2>Rate WISOFT LIMITED</h2>
-            <p style="font-size:1.35rem;color:#f59e0b">★ ★ ★ ★ ★</p>
-            <p><strong>{{ rating_average|floatformat:1 }}</strong> out of 5 from {{ rating_count }} rating{{ rating_count|pluralize }}</p>
+{% endblock %}
 
-            {% for message in messages %}
-            <p style="color:{% if message.tags == 'success' %}#15803d{% else %}#b91c1c{% endif %};font-weight:bold">{{ message }}</p>
-            {% endfor %}
-
-            {% if request.user.is_authenticated %}
-            <form method="post" style="display:grid;gap:.75rem;text-align:left">
-                {% csrf_token %}
-                <label for="rating"><strong>Your rating</strong></label>
-                <select id="rating" name="rating" required style="padding:.65rem;border:1px solid #d1d5db;border-radius:8px">
-                    <option value="">Choose 1–5 stars</option>
-                    <option value="5" {% if user_rating.rating == 5 %}selected{% endif %}>5 - Excellent</option>
-                    <option value="4" {% if user_rating.rating == 4 %}selected{% endif %}>4 - Very Good</option>
-                    <option value="3" {% if user_rating.rating == 3 %}selected{% endif %}>3 - Good</option>
-                    <option value="2" {% if user_rating.rating == 2 %}selected{% endif %}>2 - Fair</option>
-                    <option value="1" {% if user_rating.rating == 1 %}selected{% endif %}>1 - Poor</option>
-                </select>
-                <label for="comment"><strong>Review</strong></label>
-                <textarea id="comment" name="comment" rows="3" placeholder="Share your experience" style="padding:.65rem;border:1px solid #d1d5db;border-radius:8px">{{ user_rating.comment|default:'' }}</textarea>
-                <button type="submit" style="padding:.75rem;border:0;border-radius:8px;background:#2563eb;color:white;font-weight:bold">Submit Rating</button>
-            </form>
-            {% else %}
-            <a href="{% url 'signin' %}" style="display:inline-block;padding:.75rem 1rem;border-radius:8px;background:#2563eb;color:white;text-decoration:none;font-weight:bold">Sign in to rate</a>
-            {% endif %}
-        </section>
-    </main>
-
-    {% include 'footer.html' %}
-
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navigation = document.querySelector('#main-navigation');
-
-        menuToggle.addEventListener('click', () => {
-            const isOpen = navigation.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', String(isOpen));
-        });
-    </script>
-</body>
-
-    <style>
-        body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Arial, sans-serif; }
-        header { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: #111827; color: white; }
-        header h1 { margin: 0; font-size: 1.25rem; }
-        nav { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: 0.75rem 1rem; background: #f3f4f6; }
-        nav a { color: #111827; text-decoration: none; font-weight: 600; }
-        .menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 1.75rem; cursor: pointer; }
-        main { flex: 1; min-height: 60vh; padding: 1rem; }
-        footer { width: 100%; padding: 1.5rem 1rem; background: #111827; color: #d1d5db; text-align: center; }
-        footer a { color: #e5e7eb; text-decoration: none; }
-        .hero { max-width: 1100px; margin: 0 auto; text-align: center; padding: 2.5rem 1rem 1.5rem; }
-        .hero h1 { margin-bottom: .75rem; }
-        .hero p { color: #4b5563; }
-        .feature-grid { max-width: 1100px; margin: 1.5rem auto 3rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
-        .feature-card { position: relative; overflow: hidden; min-height: 180px; padding: 1.25rem; border: 1px solid #e5e7eb; border-radius: 14px; background: white; box-shadow: 0 8px 24px rgba(17, 24, 39, .08); transition: transform .25s ease, box-shadow .25s ease; }
-        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 14px 32px rgba(37, 99, 235, .18); }
-        .feature-card::after { content: ''; position: absolute; width: 90px; height: 90px; right: -35px; bottom: -35px; border-radius: 50%; background: var(--tile-color); opacity: .12; }
-        .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; margin-bottom: 1rem; border-radius: 12px; color: white; background: var(--tile-color); font-size: 1.35rem; }
-        .feature-card h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
-        .feature-card p { margin: 0; color: #6b7280; line-height: 1.5; }
-        .feature-card strong { display: block; margin-bottom: .35rem; color: var(--tile-color); font-size: 1.5rem; }
-        .market-section { max-width: 1100px; margin: 0 auto 3rem; }
-        .market-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-        .market-heading h2 { margin: 0; }
-        .market-heading a { color: #2563eb; font-weight: 700; text-decoration: none; }
-        .market-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-        .market-card { padding: 1.25rem; border: 1px solid #e5e7eb; border-radius: 14px; background: white; box-shadow: 0 8px 24px rgba(17, 24, 39, .08); }
-        .market-card-header { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
-        .market-logo { width: 56px; height: 56px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 12px; background: #e5e7eb; object-fit: cover; font-weight: 700; color: #374151; }
-        .market-card h3 { margin: 0; font-size: 1.05rem; }
-        .market-card p { color: #6b7280; line-height: 1.45; }
-        .market-meta { margin: .35rem 0; color: #374151; font-size: .875rem; }
-
-        @media (max-width: 900px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 900px) { .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        @media (max-width: 600px) {
-            .menu-toggle { display: block; }
-            nav { display: none; flex-direction: column; align-items: flex-start; }
-            nav.open { display: flex; }
-            .feature-grid { grid-template-columns: 1fr; }
-            .market-grid { grid-template-columns: 1fr; }
-            .market-heading { align-items: flex-start; flex-direction: column; }
-        }
-    </style>
-</html>

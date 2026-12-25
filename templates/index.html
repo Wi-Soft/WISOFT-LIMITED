@@ -1,137 +1,390 @@
-<DOCTYPEb html>
+<!DOCTYPE html>
 <html lang="en">
-    {% load static %}
-    <head>
-        <meta
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-{% comment %} <DOCTYPE html>
-<html lang="en">
-    {% load static %}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
+    <meta name="description" content="Wisoft Limited builds smart software, digital products and reliable technology solutions.">
+    <title>Wisoft</title>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <h1>W</h1>
-            <h2>WISOFT</h2>
-            <p>Build. Transform. Grow.</p>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="{% url 'home' %}">Home</a></li>
-                <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
-                <li><a href="{% url 'services' %}">Services</a></li>
-                <li><a href="{% url 'about' %}">About</a></li>
-                <li><a href="{% url 'market' %}">Company Market</a></li>
-            </ul>
-        </nav>
-    </header>
+    {% include 'header.html' %}
+
     <main>
-        <section class="hero">
-            <h1>Welcome to WISOFT LIMITED</h1>
-            <p>Your trusted partner in software solutions.</p>
+        <section class="hero" aria-label="Featured services">
+            <div class="hero-orb orb-one"></div>
+            <div class="hero-orb orb-two"></div>
+            <div class="grid-pattern"></div>
+
+            <div class="slide active" data-theme="blue">
+                <div class="hero-content">
+                    <span class="eyebrow">Software · Solutions · Services</span>
+                    <h1>Technology that moves your business <em>forward.</em></h1>
+                    <p>We build smart software and reliable digital experiences that help ambitious businesses grow faster.</p>
+                    <div class="hero-actions">
+                        <a href="{% url 'services' %}" class="btn btn-primary">Explore services <span>→</span></a>
+                        <a href="{% url 'contact' %}" class="btn btn-secondary">Talk to our team</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-theme="purple">
+                <div class="hero-content">
+                    <span class="eyebrow">Innovation, made practical</span>
+                    <h1>Turn bold ideas into powerful <em>digital products.</em></h1>
+                    <p>Transforming concepts into secure, scalable and beautifully crafted experiences.</p>
+                    <div class="hero-actions">
+                        <a href="#about" class="btn btn-primary">Discover Wisoft <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" data-theme="teal">
+                <div class="hero-content">
+                    <span class="eyebrow">Built for sustainable growth</span>
+                    <h1>Technology designed for your <em>next stage.</em></h1>
+                    <p>Discover solutions built around your goals, your customers and long-term success.</p>
+                    <div class="hero-actions">
+                        <a href="{% url 'contact' %}" class="btn btn-primary">Start a conversation <span>→</span></a>
+                    </div>
+                </div>
+            </div>
+
+            <button class="slider-arrow prev" type="button" aria-label="Previous slide">‹</button>
+            <button class="slider-arrow next" type="button" aria-label="Next slide">›</button>
+            <div class="slider-dots" aria-label="Choose slide"></div>
         </section>
-        <section class="content">
-            <h2>Our Services</h2>
-            <p>We offer a wide range of software solutions to meet your business needs.</p>
+
+        <section class="trust-strip" aria-label="Company highlights">
+            <div class="trust-inner">
+                <div><strong>Modern</strong><span>Technology</span></div>
+                <div><strong>Reliable</strong><span>Delivery</span></div>
+                <div><strong>Scalable</strong><span>Solutions</span></div>
+                <div><strong>Human</strong><span>Support</span></div>
+            </div>
+        </section>
+
+
+
+
+        <section class="section services" id="services">
+            <div class="container">
+                <div class="services-heading reveal">
+                    <span class="section-label">What we do</span>
+                    <h2>One team for your digital journey.</h2>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">⌘</div>
+                        <span class="service-number">01</span>
+                        <h3>Web Development</h3>
+                        <p>Fast, accessible and responsive websites that make a memorable first impression.</p>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">{ }</div>
+                        <span class="service-number">02</span>
+                        <h3>Software Development</h3>
+                        <p>Purpose-built applications shaped around your processes, customers and ambitions.</p>
+                    </article>
+                    <article class="service-card reveal">
+                        <div class="service-icon" aria-hidden="true">↗</div>
+                        <span class="service-number">03</span>
+                        <h3>IT Solutions</h3>
+                        <p>Practical technology support and digital solutions that keep your business moving.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="container reveal" style="margin-top: 60px; text-align: center;">
+                <a href="{% url 'services' %}" class="btn btn-primary">Explore all services <span>→</span></a>
+            </div>
+        </section>
+                        
+
+
+                <section class="section about" id="about">
+            <div class="container about-grid">
+                <div class="section-heading reveal">
+                    <span class="section-label">About Wisoft</span>
+                    <h2>Digital solutions with a clear purpose.</h2>
+                </div>
+                <div class="about-copy reveal">
+                    <p>We combine thoughtful strategy, strong engineering and attentive support to help organizations solve real problems and create lasting value.</p>
+                    <a href="{% url 'about' %}" class="text-link">Learn about our services <span>→</span></a>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section contact" id="contact">
+            <div class="container contact-panel reveal">
+                <div>
+                    <span class="section-label">Let's work together</span>
+                    <h2>Have an idea? Let's make it real.</h2>
+                </div>
+                <a href="mailto:info@example.com" class="btn btn-primary">Send us an email <span>→</span></a>
+            </div>
         </section>
     </main>
-</body>
-</html>
-
 
 
 {% include 'footer.html' %}
 
+    <style>
+        :root {
+            --navy: #0b1220;
+            --blue: #2864dc;
+            --cyan: #54d8dc;
+            --ink: #101828;
+            --muted: #667085;
+        }
 
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            overflow-x: hidden;
+            color: var(--ink);
+            background: #fff;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        a { color: inherit; }
 
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: Arial, sans-serif;
-    }
+        .hero {
+            height: min(720px, calc(100vh - 82px));
+            min-height: 560px;
+            position: relative;
+            overflow: hidden;
+            background: #091426;
+        }
 
-    body {
-        background-color: #eef2ff;
-    }
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            align-items: center;
+            padding: 70px max(7vw, 40px);
+            color: white;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(1.035);
+            transition: opacity 800ms ease, transform 1200ms cubic-bezier(.2,.7,.2,1), visibility 800ms;
+        }
 
-    header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 20px;
-        background-color: #1e1b9e;
-        color: white;
-    }
+        .slide[data-theme="blue"] {
+            background: radial-gradient(circle at 78% 34%, rgba(84,216,220,.28), transparent 24%), linear-gradient(120deg, #091426 0%, #102b55 65%, #173d70 100%);
+        }
+        .slide[data-theme="purple"] {
+            background: radial-gradient(circle at 78% 34%, rgba(173,130,255,.30), transparent 24%), linear-gradient(120deg, #100d28 0%, #31205c 68%, #51338a 100%);
+        }
+        .slide[data-theme="teal"] {
+            background: radial-gradient(circle at 78% 34%, rgba(53,228,190,.25), transparent 24%), linear-gradient(120deg, #071d27 0%, #104653 68%, #176778 100%);
+        }
 
-    .logo h1 {
-        font-size: 24px;
-    }
+        .slide.active { opacity: 1; visibility: visible; transform: scale(1); z-index: 2; }
+        .hero-content { max-width: 820px; position: relative; z-index: 3; }
+        .eyebrow {
+            display: inline-flex;
+            margin-bottom: 24px;
+            color: #a9c9ff;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+        .hero-content h1 {
+            margin: 0;
+            max-width: 800px;
+            font-size: clamp(48px, 6.4vw, 88px);
+            line-height: .96;
+            letter-spacing: -.055em;
+        }
+        .hero-content h1 em { color: #79e1e4; font-style: normal; }
+        .hero-content p {
+            max-width: 650px;
+            margin: 28px 0 34px;
+            color: rgba(255,255,255,.78);
+            font-size: clamp(18px, 2vw, 22px);
+            line-height: 1.55;
+        }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            min-height: 52px;
+            padding: 0 22px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+        }
+        .btn:hover { transform: translateY(-3px); }
+        .btn-primary { color: #091426; background: #1cecb8; box-shadow: 0 14px 35px rgba(0,0,0,.18); }
+        .btn-primary:hover { box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+        .btn-secondary { color: #fff; border-color: rgba(255,255,255,.28); background: rgba(255,255,255,.08); backdrop-filter: blur(10px); }
 
-    .logo p {
-        font-size: 12px;
-        opacity: 0.8;
-    }
+        .slide.active .eyebrow,
+        .slide.active .hero-content h1,
+        .slide.active .hero-content p,
+        .slide.active .hero-actions { animation: heroIn 850ms both cubic-bezier(.2,.7,.2,1); }
+        .slide.active .hero-content h1 { animation-delay: 100ms; }
+        .slide.active .hero-content p { animation-delay: 220ms; }
+        .slide.active .hero-actions { animation-delay: 340ms; }
+        @keyframes heroIn { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: translateY(0); } }
 
-    nav ul {
-        list-style-type: none;
-        display: flex;
-        gap: 15px;
-    }
+        .hero-orb { position: absolute; z-index: 1; border-radius: 999px; filter: blur(2px); pointer-events: none; }
+        .orb-one { width: 330px; height: 330px; right: 8%; top: 12%; border: 1px solid rgba(255,255,255,.12); }
+        .orb-two { width: 170px; height: 170px; right: 23%; bottom: 8%; background: rgba(84,216,220,.07); border: 1px solid rgba(255,255,255,.08); }
+        .grid-pattern {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            opacity: .12;
+            background-image: linear-gradient(rgba(255,255,255,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.18) 1px, transparent 1px);
+            background-size: 70px 70px;
+            mask-image: linear-gradient(to right, transparent 35%, black 100%);
+        }
 
-    nav a {
-        color: white;
-        text-decoration: none;
-        padding: 10px 15px;
-        border-radius: 5px;
-    }
+        .slider-arrow {
+            position: absolute;
+            z-index: 5;
+            top: 50%;
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 50%;
+            color: white;
+            background: rgba(255,255,255,.08);
+            backdrop-filter: blur(10px);
+            font-size: 32px;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 180ms ease, transform 180ms ease;
+        }
+        .slider-arrow:hover { background: rgba(255,255,255,.18); }
+        .slider-arrow.prev { left: 24px; transform: translateY(-50%); }
+        .slider-arrow.next { right: 24px; transform: translateY(-50%); }
+        .slider-dots { position: absolute; z-index: 5; bottom: 28px; left: max(7vw,40px); display: flex; gap: 8px; }
+        .slider-dots button { width: 26px; height: 3px; border: 0; padding: 0; background: rgba(255,255,255,.35); cursor: pointer; transition: width 250ms ease, background 250ms ease; }
+        .slider-dots button.active { width: 52px; background: #79e1e4; }
 
-    nav a:hover {
-        background-color: #2563eb;
-    }
+        .trust-strip { border-bottom: 1px solid #eaecf0; background: #fff; }
+        .trust-inner { width: min(1180px, calc(100% - 40px)); height: 100px; margin: auto; display: grid; grid-template-columns: repeat(4,1fr); align-items: center; }
+        .trust-inner div { display: flex; align-items: baseline; justify-content: center; gap: 7px; border-right: 1px solid #eaecf0; }
+        .trust-inner div:last-child { border-right: 0; }
+        .trust-inner strong { font-size: 16px; }
+        .trust-inner span { color: var(--muted); font-size: 13px; }
 
-    main {
-        padding: 20px;
-    }
+        .container { width: min(1180px, calc(100% - 40px)); margin: auto; }
+        .section { padding: 110px 0; }
+        .section-label { display: block; margin-bottom: 15px; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+        .section h2 { margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1.02; letter-spacing: -.045em; }
+        .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 100px; align-items: end; }
+        .about-copy { padding-bottom: 5px; }
+        .about-copy p { margin: 0 0 28px; color: var(--muted); font-size: 20px; line-height: 1.65; }
+        .text-link { color: var(--ink); font-weight: 800; text-decoration: none; border-bottom: 2px solid #bdd0f7; padding-bottom: 4px; }
 
-    .hero {
-        background-color: white;
-        padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-        margin-bottom: 20px;
-    }
+        .services { background: #f5f7fb; }
+        .services-heading { max-width: 700px; margin-bottom: 52px; }
+        .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+        .service-card { position: relative; min-height: 370px; padding: 34px; overflow: hidden; border: 1px solid #e7eaf0; border-radius: 18px; background: white; transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease; }
+        .service-card:hover { transform: translateY(-10px); border-color: #bcd0f6; box-shadow: 0 24px 60px rgba(16,24,40,.12); }
+        .service-icon { width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 55px; border-radius: 15px; color: white; background: var(--navy); font-size: 22px; font-weight: 800; }
+        .service-number { position: absolute; right: 30px; top: 34px; color: #d0d5dd; font-size: 13px; font-weight: 800; }
+        .service-card h3 { margin: 0 0 15px; font-size: 25px; letter-spacing: -.025em; }
+        .service-card p { margin: 0 0 28px; color: var(--muted); line-height: 1.65; }
+        .service-card a { color: var(--blue); font-weight: 800; text-decoration: none; }
 
-    .content h2 {
-        margin-bottom: 10px;
-        color: #0c0c0c;
-        font-size: 24px;
-        font-weight: bold;
-    }
+        .contact { background: #fff; }
+        .contact-panel { display: flex; align-items: end; justify-content: space-between; gap: 40px; padding: 70px; border-radius: 24px; color: white; background: linear-gradient(120deg,#0b1220,#193867); }
+        .contact-panel h2 { max-width: 720px; }
+        .contact-panel .section-label { color: #79e1e4; }
 
-    .content p {
-        line-height: 1.5;
-        color: #1a1b1b;
-        
-    }
-    </style> {% endcomment %}
+        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.7,.2,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 980px) {
+            .hero { height: 660px; }
+            .slide { padding: 60px 70px; }
+            .slider-arrow { display: none; }
+            .slider-dots { left: 70px; }
+            .about-grid { gap: 50px; }
+            .service-grid { grid-template-columns: 1fr 1fr; }
+            .contact-panel { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media (max-width: 700px) {
+            .hero { height: 610px; min-height: 610px; }
+            .slide { padding: 50px 24px; }
+            .hero-content h1 { font-size: 48px; }
+            .hero-content p { font-size: 17px; }
+            .slider-dots { left: 24px; }
+            .trust-inner { height: auto; grid-template-columns: 1fr 1fr; padding: 18px 0; }
+            .trust-inner div { height: 52px; border-right: 0; }
+            .container { width: min(100% - 32px, 1180px); }
+            .section { padding: 76px 0; }
+            .about-grid { grid-template-columns: 1fr; gap: 28px; }
+            .section h2 { font-size: 42px; }
+            .about-copy p { font-size: 18px; }
+            .service-grid { grid-template-columns: 1fr; }
+            .service-card { min-height: 330px; }
+            .contact-panel { padding: 42px 28px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+    </style>
+
+    <script>
+        (() => {
+            const heroSlides = [...document.querySelectorAll('.hero .slide')];
+            const dotsContainer = document.querySelector('.slider-dots');
+            let heroIndex = 0;
+            let heroTimer;
+
+            heroSlides.forEach((_, index) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `Show slide ${index + 1}`);
+                dot.addEventListener('click', () => showHeroSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+
+            const heroDots = [...dotsContainer.children];
+
+            function showHeroSlide(index) {
+                heroIndex = (index + heroSlides.length) % heroSlides.length;
+                heroSlides.forEach((slide, i) => slide.classList.toggle('active', i === heroIndex));
+                heroDots.forEach((dot, i) => dot.classList.toggle('active', i === heroIndex));
+                restartHeroTimer();
+            }
+
+            function restartHeroTimer() {
+                window.clearInterval(heroTimer);
+                if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    heroTimer = window.setInterval(() => showHeroSlide(heroIndex + 1), 6500);
+                }
+            }
+
+            document.querySelector('.slider-arrow.prev').addEventListener('click', () => showHeroSlide(heroIndex - 1));
+            document.querySelector('.slider-arrow.next').addEventListener('click', () => showHeroSlide(heroIndex + 1));
+            showHeroSlide(0);
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.16 });
+
+            document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+        })();
+    </script>
+</body>
+</html>

@@ -267,14 +267,17 @@ def market(request):
 
 
 def contact(request):
-    return render(request, 'shop/contact.html')
+    return render(request, 'contact.html')
 
 def footer(request):
     return render(request, 'footer.html')
 
 def project(request):
-    return render(request, 'shop/project.html')
+    return render(request, 'project.html')
 
 
 def index(request):
     return render(request, 'index.html')
+
+def header(request):
+    return render(request, 'header.html')

@@ -274,3 +274,7 @@ def footer(request):
 
 def project(request):
     return render(request, 'shop/project.html')
+
+
+def index(request):
+    return render(request, 'index.html')

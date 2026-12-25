@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Category, Company, Product
+from .models import Company
 
 
 class RegistrationTests(TestCase):
@@ -63,40 +63,3 @@ class MarketPageTests(TestCase):
         self.assertContains(response, company.products_dealt)
         self.assertNotContains(response, 'Pending Supplies')
 
-
-class SelectedTileOrderTests(TestCase):
-    def test_selected_tile_details_display_on_order_page(self):
-        user = User.objects.create_user(username='tilecustomer', password='StrongPassword123!')
-        category = Category.objects.create(name='Ceramic')
-        Company.objects.create(
-            name='Apex Supplies',
-            slug='apex-supplies',
-            description='Construction supplier.',
-            about='Serving builders.',
-            location='Nairobi',
-            products_dealt='Tiles and cement',
-            is_active=True,
-        )
-        Company.objects.create(
-            name='Pending Supplies',
-            slug='pending-supplies',
-            description='Not approved yet.',
-            is_active=False,
-        )
-        product = Product.objects.create(
-            name='Selected Marble Tile',
-            sku='SELECTED-001',
-            category=category,
-            description='A selected marble tile.',
-            price='3200.00',
-            stock=10,
-        )
-        self.client.login(username='tilecustomer', password='StrongPassword123!')
-
-        response = self.client.get(reverse('order'), {'product': product.id})
-
-        self.assertNotContains(response, 'Selected Tiles')
-        self.assertNotContains(response, 'Tile ID')
-        self.assertContains(response, 'Marketed Companies')
-        self.assertContains(response, 'Apex Supplies')
-        self.assertNotContains(response, 'Pending Supplies')

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Category, Company, Product, StockMovement, PortfolioRating, CustomerOrder, OrderItem, Tile, TileShopOrder, TileShopOrderItem
+from .models import Category, Company, Product, PortfolioRating
 
 
 @admin.register(Category)
@@ -37,50 +37,9 @@ class ProductAdmin(admin.ModelAdmin):
     image_preview.short_description = 'Image Preview'
 
 
-@admin.register(StockMovement)
-class StockMovementAdmin(admin.ModelAdmin):
-    list_display = ('product', 'movement_type', 'quantity', 'status', 'created_at')
-    list_filter = ('movement_type', 'status')
-    list_editable = ('status',)
-
-
 @admin.register(PortfolioRating)
 class PortfolioRatingAdmin(admin.ModelAdmin):
     list_display = ('user', 'rating', 'created_at')
     list_filter = ('rating',)
     search_fields = ('user__username', 'comment')
 
-
-class OrderItemInline(admin.TabularInline):
-    model = OrderItem
-    extra = 0
-    readonly_fields = ('product', 'quantity', 'total_amount')
-
-
-@admin.register(CustomerOrder)
-class CustomerOrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'customer', 'status', 'full_name', 'phone', 'created_at')
-    list_filter = ('status', 'created_at')
-    search_fields = ('customer__username', 'full_name', 'phone', 'address')
-    inlines = [OrderItemInline]
-
-
-@admin.register(Tile)
-class TileAdmin(admin.ModelAdmin):
-    list_display = ('name', 'brand', 'category', 'size', 'price', 'stock')
-    search_fields = ('name', 'brand', 'category')
-    list_filter = ('category', 'material', 'finish')
-
-
-class TileShopOrderItemInline(admin.TabularInline):
-    model = TileShopOrderItem
-    extra = 0
-    readonly_fields = ('tile', 'quantity', 'price')
-
-
-@admin.register(TileShopOrder)
-class TileShopOrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'customer_name', 'phone', 'total_amount', 'status', 'created_at')
-    list_filter = ('status', 'created_at')
-    search_fields = ('customer_name', 'phone', 'email')
-    inlines = [TileShopOrderItemInline]

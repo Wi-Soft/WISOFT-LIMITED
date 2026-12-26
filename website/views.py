@@ -5,7 +5,8 @@ from django.contrib.auth.models import User
 from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
 from django.shortcuts import redirect, render, get_object_or_404
-from .forms import RegistrationForm
+from django.contrib import messages
+from .forms import RegistrationForm, ContactForm
 from django.db import transaction
 from django.db.models import Q, Min
 from decimal import Decimal
@@ -264,10 +265,30 @@ def market(request):
 
 
 
-
-
 def contact(request):
-    return render(request, 'contact.html')
+
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+
+            messages.success(
+                request,
+                'Your message has been sent successfully!'
+            )
+
+            return redirect('contact')
+
+    else:
+        form = ContactForm()
+
+    return render(request, 'contact.html', {
+        'form': form
+    })
+
+
+
 
 def footer(request):
     return render(request, 'footer.html')

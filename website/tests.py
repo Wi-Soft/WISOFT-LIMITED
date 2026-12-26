@@ -2,7 +2,7 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Company
+from .models import Company, ContactMessage
 
 
 class RegistrationTests(TestCase):
@@ -62,4 +62,23 @@ class MarketPageTests(TestCase):
         self.assertContains(response, company.location)
         self.assertContains(response, company.products_dealt)
         self.assertNotContains(response, 'Pending Supplies')
+
+
+class ContactPageTests(TestCase):
+    def test_contact_page_renders(self):
+        response = self.client.get(reverse('contact'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'contact.html')
+
+    def test_contact_message_can_be_submitted(self):
+        response = self.client.post(reverse('contact'), {
+            'first_name': 'Test',
+            'last_name': 'User',
+            'email': 'test@example.com',
+            'message': 'Please contact me.',
+        })
+
+        self.assertRedirects(response, reverse('contact'))
+        self.assertTrue(ContactMessage.objects.filter(email='test@example.com').exists())
 

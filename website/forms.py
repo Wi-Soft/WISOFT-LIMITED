@@ -1,6 +1,8 @@
 from django import forms
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from .models import ContactMessage
+
 
 
 class RegistrationForm(forms.Form):
@@ -72,3 +74,39 @@ class EnquiryForm(forms.Form):
             }
         )
     )
+
+
+
+class ContactForm(forms.ModelForm):
+
+    class Meta:
+        model = ContactMessage
+        fields = [
+            'first_name',
+            'last_name',
+            'email',
+            'message'
+        ]
+
+        widgets = {
+            'first_name': forms.TextInput(attrs={
+                'placeholder': 'First name',
+                'class': 'contact-input'
+            }),
+
+            'last_name': forms.TextInput(attrs={
+                'placeholder': 'Last name',
+                'class': 'contact-input'
+            }),
+
+            'email': forms.EmailInput(attrs={
+                'placeholder': 'Email address',
+                'class': 'contact-input'
+            }),
+
+            'message': forms.Textarea(attrs={
+                'placeholder': 'Leave us message',
+                'class': 'contact-input',
+                'rows': 6
+            }),
+        }

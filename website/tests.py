@@ -64,6 +64,33 @@ class MarketPageTests(TestCase):
         self.assertNotContains(response, 'Pending Supplies')
 
 
+class ProjectPageTests(TestCase):
+    def test_project_page_lists_market_submissions(self):
+        approved = Company.objects.create(
+            name='Apex Supplies',
+            slug='apex-project',
+            description='Construction supplier.',
+            about='Trusted local supplier.',
+            location='Nairobi',
+            products_dealt='Cement and tiles',
+            is_active=True,
+        )
+        pending = Company.objects.create(
+            name='Pending Works',
+            slug='pending-project',
+            description='Pending marketplace submission.',
+            is_active=False,
+        )
+
+        response = self.client.get(reverse('project'))
+
+        self.assertContains(response, approved.name)
+        self.assertContains(response, approved.description)
+        self.assertContains(response, 'Approved')
+        self.assertContains(response, pending.name)
+        self.assertContains(response, 'Pending review')
+
+
 class ContactPageTests(TestCase):
     def test_contact_page_renders(self):
         response = self.client.get(reverse('contact'))

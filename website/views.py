@@ -10,6 +10,7 @@ from .forms import RegistrationForm, ContactForm
 from django.db import transaction
 from django.db.models import Q, Min
 from decimal import Decimal
+from .models import Company
 
 
 @login_required(login_url='signin')
@@ -294,7 +295,10 @@ def footer(request):
     return render(request, 'footer.html')
 
 def project(request):
-    return render(request, 'project.html')
+    companies = Company.objects.all().order_by('-created_at')
+    return render(request, 'project.html', {
+        'companies': companies,
+    })
 
 
 def index(request):

@@ -1,397 +1,225 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse companies submitted through the Wi-Soft marketplace.">
     <title>Wisoft</title>
-    <link rel="stylesheet" href="css/style.css">
-
+</head>
+<body>
     {% include 'header.html' %}
 
-
-    <!-- MAIN CONTENT -->
-    <main>
-
-        <!-- HERO SLIDER -->
-        <section class="hero">
-
-            <div class="slide active">
-                <div class="hero-content">
-                    <h1>Welcome to WISOFT</h1>
-                    <p>
-                        Building modern digital solutions
-                        for businesses.
-                    </p>
-                    <a href="#services" class="btn">Explore More</a>
-                </div>
-            </div>
-
-            <div class="slide">
-                <div class="hero-content">
-                    <h1>Innovative Technology</h1>
-                    <p>
-                        Transforming ideas into powerful
-                        digital experiences.
-                    </p>
-                    <a href="#about" class="btn">Learn More</a>
-                </div>
-            </div>
-
-            <div class="slide">
-                <div class="hero-content">
-                    <h1>Grow Your Business</h1>
-                    <p>
-                        Discover technology solutions
-                        designed for your success.
-                    </p>
-                    <a href="#contact" class="btn">Contact Us</a>
-                </div>
-            </div>
-
-            <button class="slider-arrow prev" aria-label="Previous slide">
-                &#10094;
-            </button>
-
-            <button class="slider-arrow next" aria-label="Next slide">
-                &#10095;
-            </button>
-
-            <div class="slider-dots"></div>
-
-        </section>
-
-
-        <!-- ABOUT SECTION -->
-        <section class="section" id="about">
-            <div class="container">
-                <h2>About Us</h2>
-                <p>
-                    We provide modern technology solutions
-                    that help businesses grow and succeed.
-                </p>
+    <main class="projects-page">
+        <section class="projects-hero">
+            <div class="projects-container">
+                <span class="projects-eyebrow">Community submissions</span>
+                <h1>Marketplace companies,<br><em>all in one place.</em></h1>
+                <p>Every company submitted through the Market page appears here, with its details and approval status.</p>
             </div>
         </section>
 
-
-        <!-- SERVICES SECTION -->
-        <section class="section services" id="services">
-            <div class="container">
-
-                <h2>Our Services</h2>
-
-                <div class="service-grid">
-
-                    <div class="service-card">
-                        <h3>Web Development</h3>
-                        <p>
-                            Professional and responsive
-                            website development.
-                        </p>
+        <section class="projects-list">
+            <div class="projects-container">
+                <div class="projects-heading">
+                    <div>
+                        <span class="projects-eyebrow dark">Submitted companies</span>
+                        <h2>Company projects</h2>
                     </div>
+                    <strong>{{ companies|length }} {{ companies|length|pluralize:"submission,submissions" }}</strong>
+                </div>
 
-                    <div class="service-card">
-                        <h3>Software Development</h3>
-                        <p>
-                            Custom software solutions
-                            for your business.
-                        </p>
+                <div class="projects-grid">
+                    {% for company in companies %}
+                    <article class="project-card">
+                        <div class="project-card-header">
+                            {% if company.logo %}
+                            <img src="{{ company.logo.url }}" alt="{{ company.name }} logo">
+                            {% else %}
+                            <span class="project-monogram" aria-hidden="true">{{ company.name|slice:":1"|upper }}</span>
+                            {% endif %}
+                            <span class="approval-status {% if company.is_active %}approved{% else %}pending{% endif %}">
+                                {% if company.is_active %}Approved{% else %}Pending review{% endif %}
+                            </span>
+                        </div>
+                        <h3>{{ company.name }}</h3>
+                        {% if company.description %}<p class="project-description">{{ company.description }}</p>{% endif %}
+                        {% if company.about %}<p class="project-about">{{ company.about }}</p>{% endif %}
+
+                        <dl>
+                            {% if company.location %}
+                            <div><dt>Location</dt><dd>{{ company.location }}</dd></div>
+                            {% endif %}
+                            {% if company.products_dealt %}
+                            <div><dt>Products / services</dt><dd>{{ company.products_dealt }}</dd></div>
+                            {% endif %}
+                            {% if company.website %}
+                            <div><dt>Website</dt><dd><a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">{{ company.website }}</a></dd></div>
+                            {% endif %}
+                            {% if company.email %}
+                            <div><dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd></div>
+                            {% endif %}
+                            {% if company.phone %}
+                            <div><dt>Phone</dt><dd>{{ company.phone }}</dd></div>
+                            {% endif %}
+                            <div><dt>Submitted</dt><dd>{{ company.created_at|date:"M j, Y" }}</dd></div>
+                        </dl>
+                    </article>
+                    {% empty %}
+                    <div class="projects-empty">
+                        <h3>No submissions yet</h3>
+                        <p>Companies submitted through the Market page will appear here.</p>
+                        <a href="{% url 'market' %}">Submit a company</a>
                     </div>
-
-                    <div class="service-card">
-                        <h3>IT Solutions</h3>
-                        <p>
-                            Reliable technology support
-                            and digital solutions.
-                        </p>
-                    </div>
-
+                    {% endfor %}
                 </div>
             </div>
         </section>
-
-
-
-
     </main>
 
-
-    <!-- FOOTER -->
-     {% include 'footer.html' %}
-
-    <script src="js/main.js"></script>
-
+    {% include 'footer.html' %}
 </body>
 </html>
 
-
-<Style>
-
-/* GENERAL SETTINGS */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-    color: #333;
-}
-
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: auto;
-}
-
-
-/* HEADER */
-.site-header {
-    background: #ffffff;
-    padding: 18px 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
-
-.header-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 26px;
-    font-weight: bold;
-    color: #172d50;
-    text-decoration: none;
-}
-
-.navigation {
-    display: flex;
-    gap: 30px;
-}
-
-.navigation a {
-    text-decoration: none;
-    color: #333;
-    font-weight: 600;
-}
-
-.navigation a:hover {
-    color: #007bff;
-}
-
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 28px;
-    cursor: pointer;
-}
-
-
-/* HERO SLIDER */
-.hero {
-    height: 500px;
-    position: relative;
-    overflow: hidden;
-    background: #172d50;
-}
-
-.slide {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px;
-    color: white;
-    background:
-        linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)),
-        linear-gradient(120deg, #172d50, #236c9b);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .7s ease;
-}
-
-.slide.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.hero-content {
-    max-width: 750px;
-}
-
-.hero-content h1 {
-    font-size: 48px;
-    margin-bottom: 15px;
-}
-
-.hero-content p {
-    font-size: 19px;
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 12px 28px;
-    background: #007bff;
-    color: white;
-    text-decoration: none;
-    border-radius: 5px;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #0056b3;
-}
-
-
-/* SLIDER ARROWS */
-.slider-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0,0,0,.5);
-    color: white;
-    border: none;
-    padding: 15px;
-    cursor: pointer;
-    z-index: 5;
-}
-
-.prev {
-    left: 15px;
-}
-
-.next {
-    right: 15px;
-}
-
-
-/* SLIDER DOTS */
-.slider-dots {
-    position: absolute;
-    bottom: 20px;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    z-index: 5;
-}
-
-.slider-dots button {
-    width: 12px;
-    height: 12px;
-    border: none;
-    border-radius: 50%;
-    background: #aaa;
-    cursor: pointer;
-}
-
-.slider-dots button.active {
-    background: white;
-}
-
-
-/* GENERAL SECTIONS */
-.section {
-    padding: 70px 0;
-    text-align: center;
-}
-
-.section h2 {
-    font-size: 32px;
-    margin-bottom: 20px;
-}
-
-.section p {
-    max-width: 750px;
-    margin: auto;
-}
-
-
-/* SERVICES */
-.services {
-    background: #f5f7fa;
-}
-
-.service-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 35px;
-}
-
-.service-card {
-    background: white;
-    padding: 35px 20px;
-    border-radius: 8px;
-    box-shadow: 0 3px 15px rgba(0,0,0,.06);
-}
-
-.service-card h3 {
-    margin-bottom: 15px;
-}
-
-
-/* FOOTER */
-.footer {
-    background: #172d50;
-    color: white;
-    padding: 25px 0;
-    text-align: center;
-}
-
-
-/* MOBILE RESPONSIVENESS */
-@media (max-width: 768px) {
-
-    .menu-toggle {
-        display: block;
+<style>
+    :root {
+        --projects-navy: #101828;
+        --projects-blue: #2563eb;
+        --projects-cyan: #22d3ee;
+        --projects-muted: #667085;
+        --projects-line: #e4e7ec;
     }
 
-    .navigation {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: white;
-        flex-direction: column;
-        padding: 20px;
-        gap: 15px;
+    body { background: #fff; }
+    .projects-page,
+    .projects-page * { box-sizing: border-box; }
+
+    .projects-container {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
     }
 
-    .navigation.show {
+    .projects-hero {
+        padding: 88px 0 92px;
+        background: linear-gradient(120deg, #101828 5%, #172554 58%, #1d4ed8);
+        color: #fff;
+    }
+
+    .projects-eyebrow {
+        color: #67e8f9;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .projects-eyebrow.dark { color: var(--projects-blue); }
+
+    .projects-hero h1 {
+        margin: 18px 0 20px;
+        font-size: clamp(48px, 6vw, 72px);
+        line-height: .98;
+        letter-spacing: -.055em;
+    }
+
+    .projects-hero h1 em { color: #67e8f9; font-style: normal; }
+    .projects-hero p { max-width: 670px; color: #cbd5e1; font-size: 18px; line-height: 1.65; }
+
+    .projects-list { padding: 90px 0 110px; background: #f8fafc; }
+
+    .projects-heading {
         display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 36px;
     }
 
-    .hero {
-        height: 380px;
+    .projects-heading h2 {
+        margin: 10px 0 0;
+        color: var(--projects-navy);
+        font-size: clamp(38px, 4vw, 56px);
+        letter-spacing: -.045em;
     }
 
-    .hero-content h1 {
-        font-size: 32px;
+    .projects-heading > strong { color: var(--projects-muted); font-size: 13px; }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
     }
 
-    .hero-content p {
-        font-size: 16px;
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        padding: 26px;
+        border: 1px solid var(--projects-line);
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(16,24,40,.05);
     }
 
-    .service-grid {
-        grid-template-columns: 1fr;
+    .project-card-header { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .project-card-header img,
+    .project-monogram {
+        width: 58px;
+        height: 58px;
+        border-radius: 15px;
+        object-fit: cover;
     }
-}
-</Style>
+
+    .project-monogram {
+        display: grid;
+        place-items: center;
+        background: #eff6ff;
+        color: var(--projects-blue);
+        font-size: 24px;
+        font-weight: 850;
+    }
+
+    .approval-status {
+        padding: 7px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 850;
+    }
+
+    .approval-status.approved { background: #dcfce7; color: #15803d; }
+    .approval-status.pending { background: #fef3c7; color: #a16207; }
+
+    .project-card h3 { margin: 22px 0 8px; color: var(--projects-navy); font-size: 23px; }
+    .project-description { color: #344054; line-height: 1.55; }
+    .project-about { color: var(--projects-muted); font-size: 14px; line-height: 1.6; }
+
+    .project-card dl { margin: auto 0 0; padding-top: 18px; border-top: 1px solid var(--projects-line); }
+    .project-card dl div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 7px 0; }
+    .project-card dt { color: #98a2b3; font-size: 11px; font-weight: 800; }
+    .project-card dd { margin: 0; color: #344054; font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+    .project-card dd a { color: var(--projects-blue); }
+
+    .projects-empty {
+        grid-column: 1/-1;
+        padding: 60px 20px;
+        border: 1px dashed #cbd5e1;
+        border-radius: 18px;
+        background: #fff;
+        text-align: center;
+    }
+
+    .projects-empty h3 { color: var(--projects-navy); margin-bottom: 8px; }
+    .projects-empty p { color: var(--projects-muted); }
+    .projects-empty a { color: var(--projects-blue); font-weight: 800; }
+
+    @media (max-width: 900px) {
+        .projects-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+
+    @media (max-width: 620px) {
+        .projects-container { width: min(100% - 28px, 1180px); }
+        .projects-hero { padding: 68px 0; }
+        .projects-hero h1 { font-size: 46px; }
+        .projects-list { padding: 72px 0; }
+        .projects-heading { align-items: flex-start; flex-direction: column; }
+        .projects-grid { grid-template-columns: 1fr; }
+    }
+</style>

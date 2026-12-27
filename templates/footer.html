@@ -1,152 +1,33 @@
-<footer class="wisoft-footer">
-    <div class="wisoft-footer-grid">
-        <section class="wisoft-footer-brand">
-            <div class="wisoft-footer-logo">
-                <span class="wisoft-footer-mark">W</span>
-                <strong>Wi<span>soft</span></strong>
-            </div>
-            <p>Nairobi's trusted technology and digital solutions company. Building reliable products and experiences that drive business.</p>
-            <div class="wisoft-socials" aria-label="Social links">
-            <div class="wisoft-socials" aria-label="Social links">
-                <a href="#" aria-label="Facebook">f</a>A
-                <a href="#" aria-label="Instagram">◎</a>
-                <a href="#" aria-label="LinkedIn">in</a>
-                <a href="#" aria-label="TikTok">♪</a>
-            </div>
-        </section>
-
-        <nav class="wisoft-footer-links" aria-label="Explore">
-            <h2>EXPLORE</h2>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'about' %}">About Us</a>
-            <a href="{% url 'services' %}">Services</a>
-            <a href="{% url 'market' %}">Company Market</a>
-        </nav>
-
-        <nav class="wisoft-footer-links" aria-label="Services">
-            <h2>SERVICES</h2>
-            <a href="{% url 'services' %}">Digital Solutions</a>
-            <a href="{% url 'services' %}">Web Development</a>
-            <a href="{% url 'services' %}">UI/UX Design</a>
-            <a href="{% url 'services' %}">Technology Consulting</a>
-        </nav>
-
-        <address class="wisoft-footer-contact">
-            <h2>CONTACT</h2>
-            <p>Nairobi, Kenya</p>
-            <a href="mailto:wisoftlimited@gmail.com">wisoftlimited@gmail.com</a>
-            <a href="tel:+254700000000">+254 700 000 000</a>
-        </address>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisoft</title>
+</head>
+<body>
+    <div class='wisoft-footer'>
+        <p>© 2026 Wisoft. All rights reserved.</p>
+        <a hrf="https://www.wisoft.com/privacy-policy">Privacy Policy</a>
+        <a href="https://www.wisoft.com/terms-of-service">Terms of Service</a>
     </div>
-</footer>
+</body>
+</html>
 
 <style>
     .wisoft-footer {
-        width: 100%;
-        box-sizing: border-box;
-        background: #090909;
-        color: #d1d5db;
-        padding: 58px 7% 42px;
-        border-top: 1px solid #1f2937;
+        background-color: #0f1011;
+        padding: 20px;
+        text-align: center;
+        font-size: 14px;
+        color: #d7dee4;
     }
-
-    .wisoft-footer-grid {
-        max-width: 1180px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1.45fr .8fr .95fr 1fr;
-        gap: 7%;
-    }
-
-    .wisoft-footer-brand {
-        max-width: 330px;
-    }
-
-    .wisoft-footer-logo {
-        display: flex;
-        align-items: center;
-        gap: 13px;
-        color: #fff;
-        font-family: Arial, sans-serif;
-    }
-
-    .wisoft-footer-logo strong {
-        font-size: 18px;
-    }
-
-    .wisoft-footer-mark {
-        width: 46px;
-        height: 46px;
-        display: grid;
-        place-items: center;
-        flex: 0 0 auto;
-        border: 2px solid #22c55e;
-        border-radius: 50%;
-        color: #22c55e;
-        font: 800 22px Arial, sans-serif;
-    }
-
-    .wisoft-footer-brand p {
-        margin: 18px 0;
-        color: #8f949c;
-        font: 15px/1.55 Arial, sans-serif;
-    }
-
-    .wisoft-socials {
-        display: flex;
-        gap: 18px;
-    }
-
-    .wisoft-socials a {
-        color: #b8bbc0;
-        font: 700 17px Arial, sans-serif;
+    .wisoft-footer a {
+        color: #007bff;
         text-decoration: none;
+        margin: 0 10px;
     }
-
-    .wisoft-footer-links,
-    .wisoft-footer-contact {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        font-style: normal;
-    }
-
-    .wisoft-footer h2 {
-        margin: 0 0 8px;
-        color: #fff;
-        font: 800 14px Arial, sans-serif;
-        letter-spacing: .12em;
-    }
-
-    .wisoft-footer-links a,
-    .wisoft-footer-contact a,
-    .wisoft-footer-contact p {
-        margin: 0;
-        color: #8f949c;
-        font: 15px Arial, sans-serif;
-        text-decoration: none;
-    }
-
-    .wisoft-footer-links a:hover,
-    .wisoft-footer-contact a:hover,
-    .wisoft-socials a:hover {
-        color: #fff;
-    }
-
-    @media (max-width: 900px) {
-        .wisoft-footer-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 42px;
-        }
-    }
-
-    @media (max-width: 560px) {
-        .wisoft-footer {
-            padding: 44px 24px 36px;
-        }
-
-        .wisoft-footer-grid {
-            grid-template-columns: 1fr;
-        }
+    .wisoft-footer a:hover {
+        text-decoration: underline;
     }
 </style>

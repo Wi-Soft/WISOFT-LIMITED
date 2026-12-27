@@ -105,7 +105,8 @@
 
         <div class="contact-image">
 
-            <img src="{% static 'your_app/images/contact-person.jpg' %}"
+            {% get_media_prefix as media_prefix %}
+            <img src="{{ media_prefix }}products/face.png"
                  alt="Contact Wisoft">
 
         </div>

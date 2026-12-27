@@ -3,44 +3,307 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
-    <style>
-        body { margin: 0; font-family: Arial, sans-serif; }
-        header { display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: #111827; color: white; }
-        header h1 { margin: 0; font-size: 1.25rem; }
-        nav { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem;}
-        nav a { color: #111827; text-decoration: none; font-weight: 600; }
-        .menu-toggle { display: none; border: 0; background: transparent; color: white; font-size: 1.75rem; cursor: pointer; }
-        main { min-height: 60vh; padding: 1rem; }
-
-        @media (max-width: 600px) {
-            .menu-toggle { display: block; }
-            nav { display: none; flex-direction: column; align-items: flex-start; }
-            nav.open { display: flex; }
-        }
-    </style>
+    <meta name="description" content="Learn about Wi-Soft Limited, our purpose, values, and approach to technology solutions.">
+    <title>About Us | Wi-Soft Limited</title>
 </head>
-
-{% include 'header.html' %}
 <body>
+    {% include 'header.html' %}
 
-    <main>
-        <h1>About Us</h1>
-        <p>WISOFT LIMITED is a technology-focused company dedicated to delivering professional digital services.</p>
-        <p>We work with businesses that want dependable, innovative, and well-designed solutions.</p>
+    <main class="about-page">
+        <section class="about-hero">
+            <div class="about-container hero-layout">
+                <div class="hero-copy">
+                    <span class="about-eyebrow">About Wi-Soft</span>
+                    <h1>Technology with purpose.<br><em>Partnership at its core.</em></h1>
+                    <p>Wi-Soft Limited helps businesses turn ambitious ideas into dependable digital products, practical systems, and meaningful experiences.</p>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <div class="art-window">
+                        <span></span><span></span><span></span>
+                        <div class="art-grid">
+                            <i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+                    <div class="art-badge">Built for<br><strong>progress</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section">
+            <div class="about-container story-layout">
+                <div>
+                    <span class="about-eyebrow dark">Who we are</span>
+                    <h2>We make technology useful, approachable, and built to last.</h2>
+                </div>
+                <div class="story-copy">
+                    <p>Wi-Soft Limited is a technology-focused company delivering professional digital services for organizations that want clarity, quality, and dependable execution.</p>
+                    <p>We bring strategy, design, development, and support together in one collaborative process—helping clients solve the right problems instead of simply adding more technology.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="values-section">
+            <div class="about-container">
+                <div class="section-heading">
+                    <div>
+                        <span class="about-eyebrow dark">How we work</span>
+                        <h2>Values that guide every project.</h2>
+                    </div>
+                    <p>Good partnerships are built on clear expectations and consistent standards.</p>
+                </div>
+
+                <div class="values-grid">
+                    <article>
+                        <span>01</span>
+                        <h3>Clarity</h3>
+                        <p>We communicate plainly, define scope carefully, and make progress visible.</p>
+                    </article>
+                    <article>
+                        <span>02</span>
+                        <h3>Craft</h3>
+                        <p>We care about the details and build reliable experiences with long-term value.</p>
+                    </article>
+                    <article>
+                        <span>03</span>
+                        <h3>Collaboration</h3>
+                        <p>We listen closely and work alongside clients rather than at a distance.</p>
+                    </article>
+                    <article>
+                        <span>04</span>
+                        <h3>Accountability</h3>
+                        <p>We take ownership from the first conversation through launch and support.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="approach-section">
+            <div class="about-container approach-layout">
+                <div class="approach-copy">
+                    <span class="about-eyebrow">Our approach</span>
+                    <h2>One team, focused on outcomes.</h2>
+                    <p>Every engagement starts with understanding the people, goals, and operational realities behind the project.</p>
+                </div>
+                <ol>
+                    <li><span>01</span><div><strong>Understand</strong><p>We define the challenge and what success looks like.</p></div></li>
+                    <li><span>02</span><div><strong>Plan</strong><p>We align scope, priorities, timelines, and responsibilities.</p></div></li>
+                    <li><span>03</span><div><strong>Build</strong><p>We create, test, and iterate with transparent communication.</p></div></li>
+                    <li><span>04</span><div><strong>Improve</strong><p>We support adoption and refine solutions as needs evolve.</p></div></li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="about-cta">
+            <div class="about-container cta-panel">
+                <div>
+                    <span class="about-eyebrow">Work with Wi-Soft</span>
+                    <h2>Have an idea or challenge worth solving?</h2>
+                </div>
+                <a href="{% url 'contact' %}">Talk to our team <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
     </main>
 
-    <script>
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navigation = document.querySelector('#main-navigation');
-
-        menuToggle.addEventListener('click', () => {
-            const isOpen = navigation.classList.toggle('open');
-            menuToggle.setAttribute('aria-expanded', isOpen);
-        });
-    </script>
+    {% include 'footer.html' %}
 </body>
 </html>
 
-    {% include 'footer.html' %}
+<style>
+    :root {
+        --about-navy: #101828;
+        --about-blue: #2563eb;
+        --about-cyan: #67e8f9;
+        --about-muted: #667085;
+        --about-line: #e4e7ec;
+    }
 
+    body { background: #fff; }
+    .about-page,
+    .about-page * { box-sizing: border-box; }
+
+    .about-container {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+    }
+
+    .about-hero {
+        overflow: hidden;
+        background: linear-gradient(120deg, #101828 5%, #172554 58%, #1d4ed8);
+        color: #fff;
+    }
+
+    .hero-layout {
+        min-height: 570px;
+        display: grid;
+        grid-template-columns: 1.25fr .75fr;
+        align-items: center;
+        gap: 70px;
+    }
+
+    .about-eyebrow {
+        color: var(--about-cyan);
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .about-eyebrow.dark { color: var(--about-blue); }
+
+    .hero-copy h1 {
+        margin: 18px 0 22px;
+        font-size: clamp(48px, 6vw, 72px);
+        line-height: .98;
+        letter-spacing: -.055em;
+    }
+
+    .hero-copy h1 em { color: var(--about-cyan); font-style: normal; }
+    .hero-copy p { max-width: 670px; color: #cbd5e1; font-size: 18px; line-height: 1.65; }
+
+    .hero-art { position: relative; min-height: 330px; }
+    .art-window {
+        position: absolute;
+        inset: 20px 0 20px 30px;
+        padding: 22px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 24px;
+        background: rgba(255,255,255,.08);
+        backdrop-filter: blur(14px);
+        transform: rotate(3deg);
+    }
+    .art-window > span {
+        width: 7px;
+        height: 7px;
+        display: inline-block;
+        margin-right: 5px;
+        border-radius: 50%;
+        background: rgba(255,255,255,.55);
+    }
+    .art-grid {
+        height: 220px;
+        display: grid;
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+        margin-top: 26px;
+    }
+    .art-grid i {
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(103,232,249,.25), rgba(37,99,235,.12));
+    }
+    .art-badge {
+        position: absolute;
+        left: -10px;
+        bottom: 0;
+        width: 130px;
+        height: 130px;
+        display: grid;
+        place-content: center;
+        border-radius: 50%;
+        background: #67e8f9;
+        color: #101828;
+        text-align: center;
+        font-size: 12px;
+        transform: rotate(-8deg);
+    }
+    .art-badge strong { font-size: 18px; }
+
+    .story-section { padding: 100px 0; }
+    .story-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+    }
+    .story-layout h2,
+    .section-heading h2,
+    .approach-copy h2,
+    .cta-panel h2 {
+        margin: 12px 0 0;
+        color: var(--about-navy);
+        font-size: clamp(38px, 4.5vw, 58px);
+        line-height: 1.02;
+        letter-spacing: -.045em;
+    }
+    .story-copy { padding-top: 24px; }
+    .story-copy p { color: var(--about-muted); font-size: 17px; line-height: 1.75; }
+
+    .values-section { padding: 100px 0; background: #f8fafc; }
+    .section-heading {
+        display: grid;
+        grid-template-columns: 1fr 390px;
+        align-items: end;
+        gap: 60px;
+        margin-bottom: 46px;
+    }
+    .section-heading > p { color: var(--about-muted); line-height: 1.7; }
+    .values-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .values-grid article {
+        min-height: 280px;
+        padding: 28px;
+        border: 1px solid var(--about-line);
+        border-radius: 18px;
+        background: #fff;
+    }
+    .values-grid article > span { color: var(--about-blue); font-size: 12px; font-weight: 850; }
+    .values-grid h3 { margin: 70px 0 10px; color: var(--about-navy); font-size: 24px; }
+    .values-grid p { color: var(--about-muted); line-height: 1.6; }
+
+    .approach-section { padding: 100px 0; background: #101828; color: #fff; }
+    .approach-layout { display: grid; grid-template-columns: .75fr 1.25fr; gap: 90px; }
+    .approach-copy h2 { color: #fff; }
+    .approach-copy p { color: #aeb8c7; line-height: 1.7; }
+    .approach-layout ol { margin: 0; padding: 0; list-style: none; }
+    .approach-layout li {
+        display: grid;
+        grid-template-columns: 50px 1fr;
+        gap: 20px;
+        padding: 20px 0;
+        border-top: 1px solid rgba(255,255,255,.14);
+    }
+    .approach-layout li > span { color: #67e8f9; font-size: 12px; font-weight: 850; }
+    .approach-layout strong { font-size: 20px; }
+    .approach-layout li p { margin: 6px 0 0; color: #aeb8c7; }
+
+    .about-cta { padding: 90px 0; }
+    .cta-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 58px;
+        border-radius: 26px;
+        background: linear-gradient(120deg, #172554, #1d4ed8);
+    }
+    .cta-panel h2 { max-width: 720px; color: #fff; }
+    .cta-panel a {
+        flex: 0 0 auto;
+        padding: 15px 19px;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--about-navy);
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+        .hero-layout { grid-template-columns: 1fr; gap: 20px; padding: 70px 0; }
+        .hero-art { max-width: 420px; width: 100%; }
+        .story-layout, .approach-layout { grid-template-columns: 1fr; gap: 40px; }
+        .section-heading { grid-template-columns: 1fr; gap: 20px; }
+        .values-grid { grid-template-columns: repeat(2,1fr); }
+        .cta-panel { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+        .about-container { width: min(100% - 28px, 1180px); }
+        .hero-layout { padding: 58px 0; }
+        .hero-copy h1 { font-size: 46px; }
+        .hero-art { min-height: 300px; }
+        .story-section, .values-section, .approach-section { padding: 72px 0; }
+        .values-grid { grid-template-columns: 1fr; }
+        .values-grid article { min-height: 220px; }
+        .values-grid h3 { margin-top: 45px; }
+        .about-cta { padding: 60px 0; }
+        .cta-panel { padding: 38px 26px; }
+    }
+</style>

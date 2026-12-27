@@ -1,139 +1,503 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WISOFT LIMITED</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#eef2ff}
-.app{display:flex;min-height:100vh}
-.sidebar{width:230px;background:linear-gradient(180deg,#1e1b9e,#5b21b6);color:white;padding:25px 18px}
-.logo{text-align:center;margin-bottom:30px}
-.logo h2{font-size:24px}
-.logo p{font-size:12px;opacity:.8}
-.sidebar a{display:block;color:white;text-decoration:none;padding:13px 15px;margin:7px 0;border-radius:10px}
-.sidebar a.active,.sidebar a:hover{background:#2563eb}
-.side-card{margin-top:35px;background:rgba(255,255,255,.15);padding:20px;border-radius:15px;text-align:center}
-main{flex:1;padding:22px;background:linear-gradient(135deg,#dbeafe,#f5f3ff)}
-header{display:flex;justify-content:space-between;align-items:center;gap:20px}
-header input{width:45%;padding:13px 20px;border:none;border-radius:25px;outline:none}
-.user{font-weight:bold}
-.hero{margin:20px 0;background:white;padding:24px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card,.panel{background:white;padding:20px;border-radius:18px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
-.card h2{font-size:32px;margin:10px 0}
-.up{color:#16a34a;font-weight:bold}
-.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-top:18px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:18px}
-.panel h3{margin-bottom:15px}
-.event{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #eee}
-.circle{width:140px;height:140px;margin:15px auto;border:13px solid #22c55e;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;font-weight:bold}
-.center{text-align:center}
-.map{font-size:80px;text-align:center;padding:20px;opacity:.6}
-.service-note{color:#64748b;line-height:1.5}
-@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.sidebar{display:none}header input{width:65%}}
-@media(max-width:550px){.cards{grid-template-columns:1fr}header{align-items:flex-start}.user{white-space:nowrap}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Wi-Soft Limited digital, web, brand and technology support services.">
+    <title>Services | Wi-Soft Limited</title>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-<div class="logo"><h1>W</h1><h2>WISOFT</h2><p>Build. Transform. Grow.</p></div>
-<a href="{% url 'home' %}">🏠 Home</a>
-<a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} class="active"{% endif %}>📊 Dashboard</a>
-<a href="{% url 'services' %}"{% if request.resolver_match.url_name == 'services' %} class="active"{% endif %}>🛠️ Services</a>
-<a href="{% url 'about' %}">📊 About</a>
-<a href="{% url 'market' %}">🏢 Company Market</a>
-<div class="side-card">✅<br><br>Reliable Solutions<br>Every Step</div>
-</aside>
+    {% include 'header.html' %}
 
-<main>
-<header>
-<input id="service-search" type="text" placeholder="Search services...">
-<div class="user">WISOFT LIMITED</div>
-</header>
+    <main class="services-page">
+        <section class="services-hero">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+            <div class="services-container hero-grid">
+                <div class="hero-copy">
+                    <span class="eyebrow">What we do</span>
+                    <h1>Digital solutions built for real <em>business growth.</em></h1>
+                    <p>From strategy and design to development and long-term support, we create reliable technology that moves your business forward.</p>
+                    <div class="hero-actions">
+                        <a class="primary-button" href="{% url 'contact' %}">Start a project <span aria-hidden="true">→</span></a>
+                        <a class="text-button" href="#service-list">Explore services <span aria-hidden="true">↓</span></a>
+                    </div>
+                </div>
+                <div class="hero-panel" aria-label="Service delivery overview">
+                    <div class="panel-heading">
+                        <div>
+                            <span>Delivery health</span>
+                            <strong>{{ delivery_status }}</strong>
+                        </div>
+                        <span class="live-dot">Live</span>
+                    </div>
+                    <div class="score-ring" style="--score: {{ delivery_score }};">
+                        <div><strong>{{ delivery_score }}%</strong><span>on track</span></div>
+                    </div>
+                    <div class="panel-stats">
+                        <div><strong>{{ active_projects }}</strong><span>Active projects</span></div>
+                        <div><strong>{{ availability }}</strong><span>Availability</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-<section class="hero">
-<h2>🛠️ WISOFT Services</h2>
-<p>{{ services_intro }}</p><br>
-<h3>🌐 Digital Solutions Dashboard</h3>
-<p>Modern systems, clear visibility and dependable delivery.</p>
-</section>
+        <section class="trust-strip" aria-label="Company strengths">
+            <div class="services-container trust-grid">
+                <p><strong>Built with purpose</strong><span>Clear scope and honest communication</span></p>
+                <p><strong>Designed to scale</strong><span>Flexible solutions for future growth</span></p>
+                <p><strong>Supported continuously</strong><span>Reliable help beyond launch</span></p>
+            </div>
+        </section>
 
-<section class="cards" id="service-cards">
-{% for service in services %}
-<div class="card" data-search="{{ service.name|lower }} {{ service.description|lower }}">
-<span>{{ service.icon }} {{ service.name }}</span>
-<h2>{{ service.value }}</h2>
-<span class="up">{{ service.change }}</span>
-</div>
-{% endfor %}
-</section>
+        <section class="services-section" id="service-list">
+            <div class="services-container">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Our expertise</span>
+                        <h2>Services for every stage of your digital journey.</h2>
+                    </div>
+                    <p>We combine thoughtful strategy, modern technology, and practical execution to deliver measurable outcomes.</p>
+                </div>
 
-<section class="grid2">
-<div class="panel"><h3>📈 Service Growth Trend</h3><canvas id="trendChart"></canvas></div>
-<div class="panel"><h3>🌍 Solution Coverage</h3>
-<p>🟢 Digital 42.6% &nbsp;&nbsp; 🔵 Business 33.2%</p><br>
-<p>🟣 Custom 16.7% &nbsp;&nbsp; 🔴 Support 7.5%</p>
-<div class="map">🗺️</div></div>
-</section>
+                <div class="service-grid">
+                    {% for service in services %}
+                    <article class="service-card">
+                        <div class="service-card-top">
+                            <span class="service-number">0{{ forloop.counter }}</span>
+                            <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
+                        </div>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description }}</p>
+                        <div class="service-meta">
+                            <strong>{{ service.value }}</strong>
+                            <span>{{ service.change }}</span>
+                        </div>
+                        <a href="{% url 'contact' %}" aria-label="Discuss {{ service.name }}">Discuss this service <span aria-hidden="true">→</span></a>
+                    </article>
+                    {% empty %}
+                    <p>Our service catalogue is being updated.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
 
-<section class="grid3">
-<div class="panel"><h3>Recent Service Highlights</h3>
-{% for highlight in highlights %}
-<div class="event"><span>{{ highlight.icon }} {{ highlight.title }}</span><small>{{ highlight.time }}</small></div>
-{% endfor %}
-</div>
+        <section class="process-section">
+            <div class="services-container">
+                <div class="section-heading process-heading">
+                    <div>
+                        <span class="eyebrow">How we work</span>
+                        <h2>A simple process, without surprises.</h2>
+                    </div>
+                </div>
+                <ol class="process-list">
+                    <li>
+                        <span>01</span>
+                        <div><h3>Discover</h3><p>We learn about your goals, users, constraints, and opportunities.</p></div>
+                    </li>
+                    <li>
+                        <span>02</span>
+                        <div><h3>Design</h3><p>We shape a clear solution, roadmap, and experience around your needs.</p></div>
+                    </li>
+                    <li>
+                        <span>03</span>
+                        <div><h3>Deliver</h3><p>We build, test, launch, and refine with consistent updates throughout.</p></div>
+                    </li>
+                    <li>
+                        <span>04</span>
+                        <div><h3>Support</h3><p>We stay close after launch to keep your solution secure and effective.</p></div>
+                    </li>
+                </ol>
+            </div>
+        </section>
 
-<div class="panel center"><h3>Delivery Overview</h3>
-<div class="circle">{{ delivery_score }}%<small style="font-size:13px">{{ delivery_status }}</small></div>
-<p>✅ Projects Planned &nbsp; ✅ Quality Checked</p><br>
-<p>✅ Systems Monitored &nbsp; ✅ Support Active</p></div>
+        <section class="cta-section">
+            <div class="services-container cta-panel">
+                <div>
+                    <span class="eyebrow">Let's build something useful</span>
+                    <h2>Ready to turn your next idea into impact?</h2>
+                </div>
+                <a class="primary-button" href="{% url 'contact' %}">Talk to our team <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+    </main>
 
-<div class="panel"><h3>Service Capacity</h3><canvas id="barChart"></canvas><br>
-<p>🛠️ {{ active_services }} Active services &nbsp; 👥 {{ active_projects }} Projects</p><br>
-<p>📶 {{ response_time }} Response &nbsp; ✅ {{ availability }} Availability</p></div>
-</section>
-</main>
-</div>
-
-{% include 'footer.html' %}
-
-{{ trend_labels|json_script:"trend-labels" }}
-{{ trend_values|json_script:"trend-values" }}
-{{ capacity_labels|json_script:"capacity-labels" }}
-{{ capacity_values|json_script:"capacity-values" }}
-<script>
-const trendLabels = JSON.parse(document.getElementById('trend-labels').textContent);
-const trendValues = JSON.parse(document.getElementById('trend-values').textContent);
-const capacityLabels = JSON.parse(document.getElementById('capacity-labels').textContent);
-const capacityValues = JSON.parse(document.getElementById('capacity-values').textContent);
-
-new Chart(document.getElementById('trendChart'), {
-type: 'line',
-data: {
-labels: trendLabels,
-datasets: [{label:'Services', data:trendValues, borderColor:'#2563eb', backgroundColor:'rgba(37,99,235,.15)', fill:true, tension:.4}]
-}
-});
-
-new Chart(document.getElementById('barChart'), {
-type: 'bar',
-data: {
-labels: capacityLabels,
-datasets: [{label:'Capacity', data:capacityValues, backgroundColor:'#3b82f6', borderRadius:6}]
-},
-options:{plugins:{legend:{display:false}}}
-});
-
-document.getElementById('service-search').addEventListener('input', function () {
-    const query = this.value.trim().toLowerCase();
-    document.querySelectorAll('#service-cards .card').forEach(function (card) {
-        card.style.display = !query || card.dataset.search.includes(query) ? '' : 'none';
-    });
-});
-</script>
+    {% include 'footer.html' %}
 </body>
 </html>
+
+<style>
+    :root {
+        --services-navy: #101828;
+        --services-blue: #2563eb;
+        --services-cyan: #22d3ee;
+        --services-muted: #667085;
+        --services-cream: #f7f9fc;
+        --services-line: #e4e7ec;
+    }
+
+    body { background: #fff; }
+
+    .services-page,
+    .services-page * { box-sizing: border-box; }
+
+    .services-container {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+    }
+
+    .services-hero {
+        position: relative;
+        overflow: hidden;
+        background:
+            linear-gradient(115deg, rgba(16,24,40,.97), rgba(16,24,40,.91)),
+            radial-gradient(circle at 80% 20%, #2563eb, transparent 38%);
+        color: #fff;
+    }
+
+    .hero-grid {
+        min-height: 590px;
+        display: grid;
+        grid-template-columns: 1.25fr .75fr;
+        align-items: center;
+        gap: 72px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(2px);
+        opacity: .18;
+    }
+
+    .hero-glow-one {
+        width: 380px;
+        height: 380px;
+        right: -110px;
+        top: -180px;
+        background: var(--services-cyan);
+    }
+
+    .hero-glow-two {
+        width: 240px;
+        height: 240px;
+        left: 43%;
+        bottom: -190px;
+        background: var(--services-blue);
+    }
+
+    .eyebrow {
+        display: inline-block;
+        color: #60a5fa;
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: .18em;
+        text-transform: uppercase;
+    }
+
+    .hero-copy h1 {
+        max-width: 760px;
+        margin: 18px 0 22px;
+        font-size: clamp(48px, 6vw, 76px);
+        line-height: .98;
+        letter-spacing: -.055em;
+    }
+
+    .hero-copy h1 em {
+        color: #67e8f9;
+        font-style: normal;
+    }
+
+    .hero-copy > p {
+        max-width: 650px;
+        color: #cbd5e1;
+        font-size: 18px;
+        line-height: 1.7;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 34px;
+    }
+
+    .primary-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        padding: 15px 20px;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--services-navy);
+        text-decoration: none;
+        font-weight: 800;
+        box-shadow: 0 12px 30px rgba(0,0,0,.16);
+    }
+
+    .text-button {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 750;
+    }
+
+    .hero-panel {
+        padding: 28px;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 24px;
+        background: rgba(255,255,255,.08);
+        backdrop-filter: blur(16px);
+    }
+
+    .panel-heading,
+    .panel-stats {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .panel-heading div { display: grid; gap: 5px; }
+    .panel-heading div span,
+    .panel-stats span { color: #aeb8c7; font-size: 12px; }
+    .panel-heading strong { font-size: 17px; }
+
+    .live-dot {
+        color: #86efac;
+        font-size: 12px;
+    }
+
+    .live-dot::before {
+        content: "";
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin-right: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 5px rgba(34,197,94,.12);
+    }
+
+    .score-ring {
+        width: 190px;
+        height: 190px;
+        display: grid;
+        place-items: center;
+        margin: 28px auto;
+        border-radius: 50%;
+        background: conic-gradient(#67e8f9 calc(var(--score) * 1%), rgba(255,255,255,.12) 0);
+    }
+
+    .score-ring::before {
+        content: "";
+        grid-area: 1 / 1;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: #18253a;
+    }
+
+    .score-ring div {
+        grid-area: 1 / 1;
+        z-index: 1;
+        display: grid;
+        text-align: center;
+    }
+
+    .score-ring strong { font-size: 38px; }
+    .score-ring span { color: #aeb8c7; font-size: 12px; }
+
+    .panel-stats { border-top: 1px solid rgba(255,255,255,.12); padding-top: 18px; }
+    .panel-stats div { display: grid; gap: 3px; }
+    .panel-stats strong { font-size: 18px; }
+
+    .trust-strip { background: #eef4ff; }
+    .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .trust-grid p {
+        display: grid;
+        margin: 0;
+        padding: 24px 32px;
+        border-right: 1px solid #d7e3f7;
+    }
+
+    .trust-grid p:last-child { border-right: 0; }
+    .trust-grid strong { color: var(--services-navy); font-size: 15px; }
+    .trust-grid span { color: var(--services-muted); font-size: 13px; margin-top: 4px; }
+
+    .services-section { padding: 100px 0 110px; }
+
+    .section-heading {
+        display: grid;
+        grid-template-columns: 1fr 420px;
+        align-items: end;
+        gap: 60px;
+        margin-bottom: 48px;
+    }
+
+    .section-heading h2 {
+        max-width: 680px;
+        margin: 14px 0 0;
+        color: var(--services-navy);
+        font-size: clamp(38px, 4.5vw, 58px);
+        line-height: 1.02;
+        letter-spacing: -.045em;
+    }
+
+    .section-heading > p {
+        color: var(--services-muted);
+        line-height: 1.7;
+        margin: 0 0 4px;
+    }
+
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .service-card {
+        min-height: 330px;
+        display: flex;
+        flex-direction: column;
+        padding: 32px;
+        border: 1px solid var(--services-line);
+        border-radius: 20px;
+        background: #fff;
+        transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .service-card:hover {
+        transform: translateY(-6px);
+        border-color: #b9d0ff;
+        box-shadow: 0 22px 50px rgba(16,24,40,.10);
+    }
+
+    .service-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .service-number { color: #98a2b3; font-size: 13px; font-weight: 800; }
+    .service-icon {
+        width: 52px;
+        height: 52px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: #eff6ff;
+        font-size: 25px;
+    }
+
+    .service-card h3 {
+        margin: 28px 0 10px;
+        color: var(--services-navy);
+        font-size: 27px;
+        letter-spacing: -.03em;
+    }
+
+    .service-card > p { color: var(--services-muted); line-height: 1.6; margin: 0; }
+
+    .service-meta {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 24px;
+    }
+
+    .service-meta strong { color: var(--services-blue); font-size: 24px; }
+    .service-meta span { color: #98a2b3; font-size: 12px; }
+
+    .service-card > a {
+        align-self: flex-start;
+        margin-top: 18px;
+        color: var(--services-navy);
+        font-size: 14px;
+        font-weight: 800;
+        text-decoration: none;
+    }
+
+    .process-section { padding: 100px 0; background: var(--services-cream); }
+    .process-heading { grid-template-columns: 1fr; }
+
+    .process-list {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .process-list li {
+        position: relative;
+        padding: 26px 28px 10px 0;
+        border-top: 1px solid #cfd5df;
+    }
+
+    .process-list li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: -3px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--services-blue);
+    }
+
+    .process-list li > span { color: var(--services-blue); font-size: 13px; font-weight: 850; }
+    .process-list h3 { color: var(--services-navy); margin: 24px 0 8px; font-size: 22px; }
+    .process-list p { color: var(--services-muted); line-height: 1.65; padding-right: 24px; }
+
+    .cta-section { padding: 90px 0; background: #fff; }
+    .cta-panel {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 58px;
+        border-radius: 26px;
+        background: linear-gradient(120deg, #172554, #1d4ed8);
+        color: #fff;
+    }
+
+    .cta-panel h2 {
+        max-width: 720px;
+        margin: 12px 0 0;
+        font-size: clamp(36px, 4vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -.04em;
+    }
+
+    .cta-panel .primary-button { flex: 0 0 auto; }
+
+    @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; gap: 44px; padding: 70px 0; }
+        .hero-panel { max-width: 430px; width: 100%; }
+        .trust-grid { grid-template-columns: 1fr; }
+        .trust-grid p { border-right: 0; border-bottom: 1px solid #d7e3f7; }
+        .section-heading { grid-template-columns: 1fr; gap: 24px; }
+        .process-list { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .cta-panel { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 620px) {
+        .services-container { width: min(100% - 28px, 1180px); }
+        .hero-grid { min-height: auto; padding: 60px 0; }
+        .hero-copy h1 { font-size: 46px; }
+        .hero-actions { align-items: flex-start; flex-direction: column; }
+        .hero-panel { padding: 22px; }
+        .score-ring { width: 170px; height: 170px; }
+        .score-ring::before { width: 134px; height: 134px; }
+        .services-section, .process-section { padding: 72px 0; }
+        .service-grid, .process-list { grid-template-columns: 1fr; }
+        .service-card { min-height: 310px; padding: 26px; }
+        .cta-section { padding: 60px 0; }
+        .cta-panel { padding: 38px 26px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .service-card { transition: none; }
+    }
+</style>

@@ -4,11 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign in to Wisoft</title>
+    <title>Wisoft</title>
 </head>
 <body>
-    {% include 'header.html' %}
-
+<header class="auth-header">
+    <div class="auth-header-container">
+        <a href="{% url 'index' %}" class="auth-logo" aria-label="Wisoft Limited home">
+            <span class="auth-logo-mark" aria-hidden="true">W</span>
+            <span>Wi<span>soft</span></span>
+        </a>
+    </div>
+</header>
     <main class="signin-page">
         <section class="signin-shell" aria-labelledby="signin-title">
             <div class="signin-story">
@@ -96,6 +102,47 @@
     </script>
 
     <style>
+        .auth-header {
+            height: 82px;
+            border-bottom: 1px solid rgba(16, 24, 40, 0.08);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .auth-header-container {
+            width: min(1180px, calc(100% - 40px));
+            height: 82px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: #101828;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 850;
+            letter-spacing: -0.04em;
+        }
+
+        .auth-logo-mark {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb, #22d3ee);
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+        }
+
+        .auth-logo > span:last-child > span {
+            color: #2563eb;
+        }
+
         :root {
             --signin-ink: #111827;
             --signin-muted: #667085;
@@ -104,7 +151,9 @@
         }
 
         body {
+            margin: 0;
             background: #f7f8fb;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         .signin-page {
@@ -485,3 +534,5 @@
     </style>
 </body>
 </html>
+
+

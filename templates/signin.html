@@ -1,39 +1,487 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WISOFT LIMITED</title>
-    <style>
-        body { margin: 0; font-family: Arial, sans-serif; background: #f3f4f6; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: #111827; color: white; }
-        header h1 { margin: 0; font-size: 1.25rem; }
-        .container { max-width: 420px; margin: 3rem auto; padding: 2rem; background: white; border-radius: 12px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
-        .form-group { margin-bottom: 1rem; }
-        label { display: block; margin-bottom: .4rem; font-weight: 600; }
-        input { width: 100%; box-sizing: border-box; padding: .75rem; border: 1px solid #d1d5db; border-radius: 6px; }
-        .btn-create { width: 100%; padding: .8rem; border: 0; border-radius: 6px; background: #2563eb; color: white; font-weight: 700; cursor: pointer; }
-        .error { padding: .75rem; border-radius: 6px; background: #fee2e2; color: #991b1b; }
-    </style>
+    <title>Sign in to Wisoft</title>
 </head>
 <body>
-    <header><h1>WISOFT LIMITED</h1></header>
-    <main class="container">
-        <h2>Sign In</h2>
-        {% if form.errors %}<p class="error">Invalid email address or password.</p>{% endif %}
-        <form method="POST">
-            {% csrf_token %}
-            <div class="form-group">
-                <label for="id_username">Email Address*</label>
-                {{ form.username }}
+    {% include 'header.html' %}
+
+    <main class="signin-page">
+        <section class="signin-shell" aria-labelledby="signin-title">
+            <div class="signin-story">
+                <div class="story-content">
+                    <a href="{% url 'index' %}" class="story-brand" aria-label="Wisoft Limited home">
+                        <span>W</span>
+                        <strong>Wisoft</strong>
+                    </a>
+
+                    <div class="story-main">
+                        <span class="story-kicker">Welcome back</span>
+                        <h1>Good to see<br>you <em>again.</em></h1>
+                        <p>Sign in to continue exploring Wisoft projects, services and opportunities.</p>
+                    </div>
+
+                    <div class="story-status">
+                        <span aria-hidden="true"></span>
+                        <p><strong>Your workspace is ready</strong><br>Pick up right where you left off.</p>
+                    </div>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="id_password">Password*</label>
-                {{ form.password }}
+
+            <div class="signin-panel">
+                <div class="signin-form-wrap">
+                    <span class="step-label">Secure access · 01</span>
+                    <h2 id="signin-title">Sign in</h2>
+
+                    {% if form.errors %}
+                        <div class="form-alert" role="alert">
+                            We couldn’t sign you in. Check your email address and password.
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" class="signin-form" autocomplete="off">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="{{ form.username.id_for_label }}">Email address</label>
+                            {{ form.username }}
+                        </div>
+
+                        <div class="form-group">
+                            <div class="password-heading">
+                                <label for="{{ form.password.id_for_label }}">Password</label>
+                                <a href="{% url 'forgetpass' %}">Forgot password?</a>
+                            </div>
+                            <div class="password-field">
+                                {{ form.password }}
+                                <button type="button" class="password-toggle" aria-label="Show password" aria-pressed="false">
+                                    <span>Show</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="signin-button">
+                            <span>Sign in</span>
+                            <b aria-hidden="true">↗</b>
+                        </button>
+                    </form>
+
+                    <div class="signup-divider"><span>New to Wisoft?</span></div>
+                    <a href="{% url 'register' %}" class="create-account-link">Create an account <b aria-hidden="true">→</b></a>
+                </div>
             </div>
-            <button type="submit" class="btn-create">Sign In &rarr;</button>
-        </form>
-        <p>Need an account? <a href="{% url 'register' %}">Create Account</a></p>
+        </section>
     </main>
+
+    {% include 'footer.html' %}
+
+    <script>
+        document.querySelectorAll('#id_username, #id_password').forEach((field) => {
+            field.addEventListener('focus', () => field.removeAttribute('readonly'), { once: true });
+        });
+
+        const passwordField = document.getElementById('id_password');
+        const passwordToggle = document.querySelector('.password-toggle');
+
+        passwordToggle.addEventListener('click', () => {
+            const shouldShow = passwordField.type === 'password';
+            passwordField.type = shouldShow ? 'text' : 'password';
+            passwordToggle.setAttribute('aria-pressed', String(shouldShow));
+            passwordToggle.setAttribute('aria-label', shouldShow ? 'Hide password' : 'Show password');
+            passwordToggle.querySelector('span').textContent = shouldShow ? 'Hide' : 'Show';
+        });
+    </script>
+
+    <style>
+        :root {
+            --signin-ink: #111827;
+            --signin-muted: #667085;
+            --signin-blue: #2563eb;
+            --signin-line: #e5e7eb;
+        }
+
+        body {
+            background: #f7f8fb;
+        }
+
+        .signin-page {
+            padding: 34px 20px 78px;
+        }
+
+        .signin-shell {
+            width: min(1180px, 100%);
+            min-height: 680px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            overflow: hidden;
+            border: 1px solid var(--signin-line);
+            border-radius: 28px;
+            background: white;
+            box-shadow: 0 24px 70px rgba(16, 24, 40, 0.08);
+        }
+
+        .signin-story {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 82% 16%, rgba(34, 211, 238, 0.34), transparent 26%),
+                linear-gradient(145deg, #0f172a 0%, #172554 58%, #2563eb 140%);
+            color: white;
+        }
+
+        .signin-story::after {
+            content: "";
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            right: -290px;
+            bottom: -180px;
+            border: 1px solid rgba(255,255,255,0.14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 54px rgba(255,255,255,0.025), 0 0 0 108px rgba(255,255,255,0.018);
+        }
+
+        .story-content {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 44px;
+        }
+
+        .story-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .story-brand span {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: white;
+            color: #2563eb;
+            font-weight: 900;
+        }
+
+        .story-kicker {
+            display: block;
+            margin-bottom: 18px;
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        .story-main h1 {
+            margin: 0;
+            font-size: clamp(48px, 5vw, 68px);
+            line-height: 0.94;
+            letter-spacing: -0.052em;
+        }
+
+        .story-main h1 em {
+            color: #93c5fd;
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .story-main p {
+            max-width: 410px;
+            margin: 24px 0 0;
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        .story-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .story-status > span {
+            width: 10px;
+            height: 10px;
+            flex: 0 0 auto;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 5px rgba(34,197,94,0.18);
+        }
+
+        .story-status p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .story-status strong {
+            color: white;
+            font-size: 12px;
+        }
+
+        .signin-panel {
+            display: grid;
+            place-items: center;
+            background: white;
+        }
+
+        .signin-form-wrap {
+            width: min(430px, calc(100% - 64px));
+            padding: 48px 0;
+        }
+
+        .step-label {
+            color: var(--signin-blue);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .signin-form-wrap h2 {
+            margin: 12px 0 8px;
+            color: var(--signin-ink);
+            font-size: 38px;
+            letter-spacing: -0.04em;
+        }
+
+        .signin-intro {
+            margin: 0 0 30px;
+            color: var(--signin-muted);
+            font-size: 14px;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            color: #344054;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        .password-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .password-heading a {
+            color: var(--signin-blue);
+            font-size: 11px;
+            font-weight: 750;
+            text-decoration: none;
+        }
+
+        #id_username,
+        #id_password {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #dfe3ea;
+            border-radius: 11px;
+            background: #fbfcfe;
+            color: var(--signin-ink);
+            padding: 14px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease;
+        }
+
+        #id_username:focus,
+        #id_password:focus {
+            border-color: var(--signin-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.1);
+        }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-field #id_password {
+            padding-right: 64px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent;
+            color: var(--signin-blue);
+            padding: 6px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .form-alert {
+            margin-bottom: 18px;
+            border: 1px solid #fecdca;
+            border-radius: 10px;
+            background: #fef3f2;
+            color: #b42318;
+            padding: 12px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .signin-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 0;
+            border-radius: 11px;
+            background: var(--signin-ink);
+            color: white;
+            padding: 13px 14px 13px 18px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform 180ms ease, background 180ms ease;
+        }
+
+        .signin-button b {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--signin-blue);
+            font-size: 18px;
+        }
+
+        .signin-button:hover {
+            background: #1f2937;
+            transform: translateY(-2px);
+        }
+
+        .signup-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 26px 0 18px;
+            color: #98a2b3;
+            font-size: 11px;
+        }
+
+        .signup-divider::before,
+        .signup-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--signin-line);
+        }
+
+        .create-account-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: 1px solid #dfe3ea;
+            border-radius: 11px;
+            color: var(--signin-ink);
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: border-color 180ms ease, color 180ms ease;
+        }
+
+        .create-account-link:hover {
+            border-color: var(--signin-blue);
+            color: var(--signin-blue);
+        }
+
+        @media (max-width: 900px) {
+            .signin-page {
+                padding: 20px 14px 60px;
+            }
+
+            .signin-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .signin-story {
+                min-height: 420px;
+            }
+
+            .story-content {
+                padding: 34px;
+            }
+
+            .story-main h1 {
+                font-size: 52px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .signin-shell {
+                border-radius: 20px;
+            }
+
+            .signin-story {
+                min-height: 380px;
+            }
+
+            .story-content {
+                padding: 28px 24px;
+            }
+
+            .story-main h1 {
+                font-size: 43px;
+            }
+
+            .story-main p {
+                font-size: 14px;
+            }
+
+            .story-status {
+                display: none;
+            }
+
+            .signin-form-wrap {
+                width: calc(100% - 40px);
+                padding: 38px 0;
+            }
+
+            .signin-form-wrap h2 {
+                font-size: 34px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #id_username,
+            #id_password,
+            .signin-button,
+            .create-account-link {
+                transition: none;
+            }
+        }
+    </style>
 </body>
 </html>

@@ -8,18 +8,18 @@ from .models import ContactMessage
 class RegistrationForm(forms.Form):
     full_name = forms.CharField(
         max_length=150,
-        widget=forms.TextInput(attrs={'placeholder': 'Enter your full name', 'class': 'form-control'}),
+        widget=forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'name'}),
     )
     email = forms.EmailField(
-        widget=forms.EmailInput(attrs={'placeholder': 'Enter your Email Address', 'class': 'form-control'}),
+        widget=forms.EmailInput(attrs={'class': 'form-control', 'autocomplete': 'off'}),
     )
     phone_number = forms.CharField(
         max_length=20,
-        widget=forms.TextInput(attrs={'placeholder': 'Enter your Phone Number', 'class': 'form-control'}),
+        widget=forms.TextInput(attrs={'class': 'form-control', 'autocomplete': 'off'}),
     )
     password = forms.CharField(
         min_length=8,
-        widget=forms.PasswordInput(attrs={'placeholder': 'Create a password', 'class': 'form-control'}),
+        widget=forms.PasswordInput(attrs={'class': 'form-control', 'autocomplete': 'new-password'}),
     )
     agree_terms = forms.BooleanField(
         required=True,

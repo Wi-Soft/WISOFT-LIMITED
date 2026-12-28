@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset your Wisoft password</title>
+</head>
+<body>
+    {% include 'header.html' %}
+
+    <main class="reset-page">
+        <section class="reset-card" aria-labelledby="reset-title">
+            <div class="reset-story">
+                <a href="{% url 'index' %}" class="story-brand" aria-label="Wisoft Limited home">
+                    <span>W</span><strong>Wisoft</strong>
+                </a>
+                <div>
+                    <span class="story-kicker">Account recovery</span>
+                    <h1>Let’s get you<br><em>back in.</em></h1>
+                    <p>Reset access securely and continue where you left off.</p>
+                </div>
+                <div class="security-note"><span aria-hidden="true">✓</span> Secure, encrypted recovery</div>
+            </div>
+
+            <div class="reset-panel">
+                <a href="{% url 'signin' %}" class="back-link">← Back to sign in</a>
+                <div class="reset-icon" aria-hidden="true">↻</div>
+                <span class="step-label">Password reset</span>
+                <h2 id="reset-title">Forgot your password?</h2>
+                <p class="reset-intro">Enter the email address connected to your account. We’ll send you a secure reset link.</p>
+
+                <form method="POST" class="reset-form">
+                    {% csrf_token %}
+                    {{ form.email.errors }}
+                    <div class="form-group">
+                        <label for="{{ form.email.id_for_label }}">Email address</label>
+                        {{ form.email }}
+                    </div>
+                    <button type="submit" class="reset-button">
+                        <span>Send reset link</span>
+                        <b aria-hidden="true">→</b>
+                    </button>
+                </form>
+
+                <p class="support-copy">Need help? <a href="{% url 'contact' %}">Contact support</a></p>
+            </div>
+        </section>
+    </main>
+
+    {% include 'footer.html' %}
+
+    <style>
+        :root {
+            --reset-ink: #111827;
+            --reset-muted: #667085;
+            --reset-blue: #2563eb;
+            --reset-line: #e5e7eb;
+        }
+
+        body { background: #f7f8fb; }
+
+        .reset-page {
+            min-height: 660px;
+            display: grid;
+            place-items: center;
+            padding: 52px 20px 78px;
+        }
+
+        .reset-card {
+            width: min(980px, 100%);
+            min-height: 560px;
+            display: grid;
+            grid-template-columns: 0.82fr 1.18fr;
+            overflow: hidden;
+            border: 1px solid var(--reset-line);
+            border-radius: 28px;
+            background: white;
+            box-shadow: 0 24px 70px rgba(16,24,40,.08);
+        }
+
+        .reset-story {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            background: radial-gradient(circle at 88% 12%, rgba(34,211,238,.32), transparent 27%), linear-gradient(145deg,#0f172a 0%,#172554 58%,#2563eb 140%);
+            color: white;
+        }
+
+        .story-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: fit-content;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .story-brand span {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: white;
+            color: var(--reset-blue);
+            font-weight: 900;
+        }
+
+        .story-kicker {
+            display: block;
+            margin-bottom: 16px;
+            color: #93c5fd;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+        .reset-story h1 {
+            margin: 0;
+            font-size: 56px;
+            line-height: .94;
+            letter-spacing: -.05em;
+        }
+
+        .reset-story h1 em {
+            color: #93c5fd;
+            font-family: Georgia, serif;
+            font-weight: 400;
+        }
+
+        .reset-story p {
+            max-width: 290px;
+            margin: 22px 0 0;
+            color: #cbd5e1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: #cbd5e1;
+            font-size: 11px;
+        }
+
+        .security-note span {
+            width: 22px;
+            height: 22px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #22c55e;
+            color: white;
+        }
+
+        .reset-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 60px 72px;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 28px;
+            left: 72px;
+            color: var(--reset-muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .reset-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            background: #eff6ff;
+            color: var(--reset-blue);
+            font-size: 26px;
+        }
+
+        .step-label {
+            color: var(--reset-blue);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .reset-panel h2 {
+            margin: 10px 0 10px;
+            color: var(--reset-ink);
+            font-size: 36px;
+            letter-spacing: -.04em;
+        }
+
+        .reset-intro {
+            margin: 0 0 28px;
+            color: var(--reset-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            color: #344054;
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+        #id_email {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #dfe3ea;
+            border-radius: 11px;
+            background: #fbfcfe;
+            color: var(--reset-ink);
+            padding: 14px;
+            font: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #id_email:focus {
+            border-color: var(--reset-blue);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,.1);
+        }
+
+        .errorlist {
+            margin: 0 0 12px;
+            color: #b42318;
+            font-size: 12px;
+            list-style: none;
+        }
+
+        .reset-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 0;
+            border-radius: 11px;
+            background: var(--reset-ink);
+            color: white;
+            padding: 13px 14px 13px 18px;
+            cursor: pointer;
+            font: inherit;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .reset-button b {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--reset-blue);
+            font-size: 17px;
+        }
+
+        .support-copy {
+            margin: 22px 0 0;
+            color: var(--reset-muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .support-copy a { color: var(--reset-blue); font-weight: 750; text-decoration: none; }
+
+        @media (max-width: 800px) {
+            .reset-card { grid-template-columns: 1fr; }
+            .reset-story { min-height: 330px; }
+            .reset-story h1 { font-size: 48px; }
+            .reset-panel { padding: 70px 50px 50px; }
+            .back-link { left: 50px; }
+        }
+
+        @media (max-width: 560px) {
+            .reset-page { padding: 20px 12px 60px; }
+            .reset-card { border-radius: 20px; }
+            .reset-story { min-height: 300px; padding: 28px 24px; }
+            .reset-story h1 { font-size: 43px; }
+            .reset-panel { padding: 68px 24px 40px; }
+            .back-link { left: 24px; }
+        }
+    </style>
+</body>
+</html>

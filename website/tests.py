@@ -1,6 +1,8 @@
 from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
+import hashlib
 
 from .models import Company, ContactMessage
 
@@ -15,11 +17,23 @@ class RegistrationTests(TestCase):
             'agree_terms': 'on',
         })
 
-        self.assertRedirects(response, reverse('dashboard'))
+        self.assertRedirects(response, reverse('verify_signup'))
         user = User.objects.get(email='test@example.com')
         self.assertEqual(user.username, 'test@example.com')
         self.assertEqual(user.first_name, 'Test User')
         self.assertTrue(user.check_password('V3ryStrongPassword!'))
+        self.assertFalse(user.is_active)
+
+        session = self.client.session
+        session['signup_code_hash'] = hashlib.sha256(b'123456').hexdigest()
+        session['signup_code_expires'] = timezone.now().timestamp() + 600
+        session['signup_user_id'] = user.id
+        session.save()
+
+        response = self.client.post(reverse('verify_signup'), {'code': '123456'})
+        self.assertRedirects(response, reverse('dashboard'))
+        user.refresh_from_db()
+        self.assertTrue(user.is_active)
 
 
 class MarketPageTests(TestCase):

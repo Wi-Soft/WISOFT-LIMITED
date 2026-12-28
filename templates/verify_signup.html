@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify your Wisoft account</title>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main class="verify-page">
+        <section class="verify-card" aria-labelledby="verify-title">
+            <div class="verify-icon" aria-hidden="true">✉</div>
+            <span class="step-label">Account verification</span>
+            <h1 id="verify-title">Check your email</h1>
+            <p>We sent a 6-digit verification code to your email address. It expires in 10 minutes.</p>
+
+            {% if error %}<div class="form-alert" role="alert">{{ error }}</div>{% endif %}
+            {% if messages %}
+                {% for message in messages %}<div class="success-alert" role="status">{{ message }}</div>{% endfor %}
+            {% endif %}
+
+            <form method="POST" class="verify-form">
+                {% csrf_token %}
+                <label for="verification-code">Verification code</label>
+                <input id="verification-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
+                <button type="submit">Verify &amp; create account <b aria-hidden="true">→</b></button>
+            </form>
+
+            <form method="POST" action="{% url 'resend_signup_code' %}" class="resend-form">
+                {% csrf_token %}
+                <span>Didn’t receive it?</span>
+                <button type="submit">Resend code</button>
+            </form>
+        </section>
+    </main>
+    {% include 'footer.html' %}
+    <style>
+        body{background:#f7f8fb}.verify-page{min-height:620px;display:grid;place-items:center;padding:50px 20px}.verify-card{width:min(520px,100%);box-sizing:border-box;border:1px solid #e5e7eb;border-radius:24px;background:white;padding:52px;text-align:center;box-shadow:0 24px 70px rgba(16,24,40,.08)}.verify-icon{width:54px;height:54px;display:grid;place-items:center;margin:0 auto 22px;border-radius:16px;background:#eff6ff;color:#2563eb;font-size:24px}.step-label{color:#2563eb;font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.verify-card h1{margin:10px 0;color:#111827;font-size:38px;letter-spacing:-.04em}.verify-card>p{color:#667085;line-height:1.65}.verify-form{display:grid;gap:10px;margin-top:26px;text-align:left}.verify-form label{color:#344054;font-size:12px;font-weight:750}.verify-form input{box-sizing:border-box;width:100%;border:1px solid #dfe3ea;border-radius:11px;padding:15px;text-align:center;font-size:24px;font-weight:800;letter-spacing:.35em}.verify-form input:focus{border-color:#2563eb;outline:none;box-shadow:0 0 0 4px rgba(37,99,235,.1)}.verify-form button{display:flex;align-items:center;justify-content:space-between;border:0;border-radius:11px;background:#111827;color:white;padding:13px 14px 13px 18px;font:inherit;font-weight:800}.verify-form button b{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:#2563eb}.form-alert,.success-alert{margin-top:18px;border-radius:10px;padding:12px;font-size:12px;text-align:left}.form-alert{background:#fef3f2;color:#b42318}.success-alert{background:#ecfdf3;color:#067647}.resend-form{display:flex;justify-content:center;gap:8px;margin-top:22px;color:#667085;font-size:12px}.resend-form button{border:0;background:none;color:#2563eb;padding:0;font-weight:800;cursor:pointer}@media(max-width:560px){.verify-card{padding:38px 24px}.verify-card h1{font-size:32px}}
+    </style>
+</body>
+</html>

@@ -4,13 +4,17 @@ from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.models import User
 from django.views.decorators.cache import never_cache
 from django.utils.text import slugify
+from django.utils import timezone
 from django.shortcuts import redirect, render, get_object_or_404
 from django.contrib import messages
+from django.core.mail import send_mail
 from .forms import RegistrationForm, ContactForm
 from django.db import transaction
 from django.db.models import Q, Min
 from decimal import Decimal
 from .models import Company
+import hashlib
+import secrets
 
 
 @login_required(login_url='signin')
@@ -170,40 +174,124 @@ def dashboard_view(request):
 
 ### Register ###
 
+def _send_signup_code(request, user):
+    code = f"{secrets.randbelow(1000000):06d}"
+    request.session['signup_code_hash'] = hashlib.sha256(code.encode()).hexdigest()
+    request.session['signup_code_expires'] = (timezone.now().timestamp() + 600)
+    request.session['signup_user_id'] = user.id
+    send_mail(
+        'Verify your Wisoft Limited account',
+        f'Your Wisoft verification code is {code}. It expires in 10 minutes.',
+        None,
+        [user.email],
+        fail_silently=False,
+    )
+
+
 def register(request):
     if request.method == 'POST':
         form = RegistrationForm(request.POST)
         if form.is_valid():
             email = form.cleaned_data['email']
-            if User.objects.filter(email=email).exists():
+            existing = User.objects.filter(email=email).first()
+            if existing and existing.is_active:
                 form.add_error('email', 'An account with that email address already exists.')
             else:
-                user = User.objects.create_user(
-                    username=email,
-                    email=email,
-                    password=form.cleaned_data['password'],
-                    first_name=form.cleaned_data['full_name'],
-                )
-                login(request, user)
-                return redirect('dashboard')
+                if existing:
+                    user = existing
+                    user.set_password(form.cleaned_data['password'])
+                    user.first_name = form.cleaned_data['full_name']
+                    user.save()
+                else:
+                    user = User.objects.create_user(
+                        username=email,
+                        email=email,
+                        password=form.cleaned_data['password'],
+                        first_name=form.cleaned_data['full_name'],
+                        is_active=False,
+                    )
+                try:
+                    _send_signup_code(request, user)
+                except Exception:
+                    if not existing:
+                        user.delete()
+                    form.add_error('email', 'We could not send a verification code. Please try again.')
+                else:
+                    return redirect('verify_signup')
     else:
         form = RegistrationForm()
     return render(request, 'signup.html', {'form': form})
+
+
+@never_cache
+def verify_signup(request):
+    user_id = request.session.get('signup_user_id')
+    code_hash = request.session.get('signup_code_hash')
+    expires = request.session.get('signup_code_expires')
+    if not user_id or not code_hash:
+        return redirect('register')
+
+    error = None
+    if request.method == 'POST':
+        code = ''.join(request.POST.getlist('code')).strip()
+        if not expires or timezone.now().timestamp() > expires:
+            error = 'This verification code has expired. Request a new one.'
+        elif hashlib.sha256(code.encode()).hexdigest() != code_hash:
+            error = 'That verification code is incorrect.'
+        else:
+            try:
+                user = User.objects.get(id=user_id)
+            except User.DoesNotExist:
+                return redirect('register')
+            user.is_active = True
+            user.save(update_fields=['is_active'])
+            login(request, user)
+            for key in ('signup_code_hash', 'signup_code_expires', 'signup_user_id'):
+                request.session.pop(key, None)
+            return redirect('dashboard')
+
+    return render(request, 'verify_signup.html', {'error': error})
+
+
+@never_cache
+def resend_signup_code(request):
+    user_id = request.session.get('signup_user_id')
+    if not user_id:
+        return redirect('register')
+    try:
+        user = User.objects.get(id=user_id)
+    except User.DoesNotExist:
+        return redirect('register')
+    try:
+        _send_signup_code(request, user)
+    except Exception:
+        messages.error(request, 'We could not send a new code. Please try again.')
+    else:
+        messages.success(request, 'A new verification code has been sent.')
+    return redirect('verify_signup')
 
 def signin(request):
     if request.method == 'POST':
         form = AuthenticationForm(request, data=request.POST)
         if form.is_valid():
             login(request, form.get_user())
-            return redirect(request.GET.get('next', 'dashboard'))
+            return redirect(request.GET.get('next', 'index'))
     else:
         form = AuthenticationForm(request)
+    form.fields['username'].widget.attrs.update({
+        'autocomplete': 'off',
+        'readonly': 'readonly',
+    })
+    form.fields['password'].widget.attrs.update({
+        'autocomplete': 'off',
+        'readonly': 'readonly',
+    })
     return render(request, 'signin.html', {'form': form})
 
 
 def signout(request):
     logout(request)
-    return redirect('home')
+    return redirect('signin')
 
 ## Dashboard ##
 
@@ -306,3 +394,6 @@ def index(request):
 
 def header(request):
     return render(request, 'header.html')
+
+def forgetpass(request):
+    return render(request, '/forgetpass.html')
